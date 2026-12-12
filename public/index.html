@@ -1,0 +1,720 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101011">
+  <meta name="description" content="Sambung Desa membantu posko melacak koordinator dusun yang sudah mengonfirmasi buletin terbaru dan yang perlu dihubungi kembali.">
+  <title>Sambung Desa · Pantau penerimaan buletin dusun</title><link rel="preload" href="/jakarta.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="icon" href="/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/vendor/leaflet/leaflet.css">
+  <link rel="stylesheet" href="/style.css">
+  <script src="/vendor/leaflet/leaflet.js"></script>
+  <script type="module" src="/app.mjs"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Langsung ke isi utama</a>
+
+  <div class="app-shell">
+    <!-- Left Navigation Rail -->
+    <aside class="sidebar" aria-label="Navigasi utama Sambung Desa">
+      <div class="sidebar-top">
+        <div class="brand" translate="no">
+          <img class="brand-mark" src="/icon.svg" alt="" width="36" height="36">
+          <span>Sambung Desa</span>
+        </div>
+        <span class="sse-indicator" id="sse-badge" title="Sinkronisasi waktu nyata">
+          <span class="sse-dot" id="sse-dot" aria-hidden="true"></span>
+          <span id="sse-text">Menghubungkan</span>
+        </span>
+      </div>
+
+      <button type="button" id="theme-switch" aria-label="Gunakan tema terang" title="Gunakan tema terang"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4" />
+  <path d="M12 2v2" />
+  <path d="M12 20v2" />
+  <path d="m4.93 4.93 1.41 1.41" />
+  <path d="m17.66 17.66 1.41 1.41" />
+  <path d="M2 12h2" />
+  <path d="M20 12h2" />
+  <path d="m6.34 17.66-1.41 1.41" />
+  <path d="m19.07 4.93-1.41 1.41" />
+</svg><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+</svg></button>
+      <nav id="roles" class="nav-list" aria-label="Pilih ruang kerja">
+<button id="home-tab" class="nav-item" aria-controls="home" aria-pressed="true" type="button"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11 12 3l9 8v9H3zM10 20v-6h4v6"/></svg><span>Beranda</span></button>
+<button id="publik-tab" class="nav-item" aria-controls="publik" aria-pressed="false" type="button">
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="9" cy="7" r="4"/><path d="M2 21v-2c0-6 14-6 14 0v2M16 4q7 3 0 7m2 4q4 1 4 6"/></svg><span>Warga</span>
+          <span class="nav-count" id="nav-count-publik">0</span>
+        </button>
+<button id="posko-tab" class="nav-item" aria-controls="posko" aria-pressed="true" type="button">
+          <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M4.9 16.1C1 12.2 1 5.8 4.9 1.9" />
+  <path d="M7.8 4.7a6.14 6.14 0 0 0-.8 7.5" />
+  <circle cx="12" cy="9" r="2" />
+  <path d="M16.2 4.8c2 2 2.26 5.11.8 7.47" />
+  <path d="M19.1 1.9a9.96 9.96 0 0 1 0 14.1" />
+  <path d="M9.5 18h5" />
+  <path d="m8 22 4-11 4 11" />
+</svg><span>Posko</span>
+          <span class="nav-count" id="nav-count-posko">0/3</span>
+        </button>
+<button id="dusun-tab" class="nav-item" aria-controls="dusun" aria-pressed="false" type="button">
+          <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M22 13V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v12c0 1.1.9 2 2 2h8" />
+  <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+  <path d="m16 19 2 2 4-4" />
+</svg><span>Koordinator</span>
+        </button>
+<button id="tools-tab" type="button" class="nav-item" aria-haspopup="dialog" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg><span>Lainnya</span></button>
+</nav>
+
+      <div class="sidebar-divider"></div>
+
+      <div class="sidebar-group">
+        <label for="preset-select" class="nav-label">Wilayah posko</label>
+        <select id="preset-select" class="sidebar-select" aria-label="Pilih skenario wilayah posko">
+          <option value="ranum">Gunung Ranum (Simulasi)</option>
+          <option value="merapi">Lereng Merapi, Magelang</option>
+          <option value="semeru">Lereng Semeru, Lumajang</option>
+        </select>
+
+        <!-- Single Compact Progress Block inside Sidebar (replaces 3 redundant cards) -->
+        <div class="sb-progress">
+          <div class="sb-progress-head">
+            <span id="version-tag" class="accent-label">Buletin A</span>
+            <strong id="ratio-text" class="stamp">0/3</strong>
+          </div>
+          <div class="meter" role="progressbar" aria-valuemin="0" aria-valuemax="3" aria-valuenow="0" id="progress-bar" aria-label="Progres konfirmasi">
+            <div class="meter-fill" id="progress-fill"></div>
+          </div>
+          <div class="sidebar-metrics">
+            <div class="sidebar-metric-row">
+              <span class="dot dot-ok" aria-hidden="true"></span>
+              <span>Sudah</span>
+              <span class="nav-count" id="sb-count-ok">0</span>
+            </div>
+            <div class="sidebar-metric-row">
+              <span class="dot dot-warn" aria-hidden="true"></span>
+              <span>Tertinggal di A</span>
+              <span class="nav-count" id="sb-count-old">0</span>
+            </div>
+            <div class="sidebar-metric-row">
+              <span class="dot dot-danger" aria-hidden="true"></span>
+              <span>Belum</span>
+              <span class="nav-count" id="sb-count-none">3</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="sidebar-footer">
+        <details class="mode" id="mode">
+          <summary>Mode simulasi</summary>
+          <div class="mode-note">
+            <p><strong>Latihan lokal:</strong> Skenario Gunung Ranum dan pencatatan serah-terima bersifat simulasi lokal.</p>
+            <p><strong>Bukan kanal resmi:</strong> Sambung Desa bukan kanal peringatan resmi PVMBG. Rujuk MAGMA Indonesia untuk keputusan lapangan.</p>
+          </div>
+        </details>
+        <p class="sidebar-disclaimer">MAGMA Indonesia, PVMBG · Bukan kanal peringatan resmi PVMBG.</p>
+      </div>
+    </aside>
+
+    <!-- Main Full-Height Stage -->
+    <main class="stage" id="main" tabindex="-1">
+      <noscript>Aktifkan JavaScript untuk menjalankan Sambung Desa.</noscript>
+      <button type="button" hidden class="btn-secondary" id="staff">Masuk sebagai petugas</button>
+      <dialog id="login"><form id="login-form"><label>Kode akses petugas<input type="password" id="staff-code" required autocomplete="current-password"></label><button class="btn-primary">Masuk</button><button type="button" id="cancel-login" class="btn-secondary">Batal</button><p id="login-status"></p></form></dialog>
+      <dialog id="invite-box"><form method="dialog"><h2 id="qr-title"></h2><img id="qr-picture" alt="QR penerimaan buletin"><p id="qr-note"></p><a target="_blank" rel="noreferrer" id="qr-link">Buka sebagai koordinator</a><button type="button" id="qr-copy" class="btn-secondary">Salin tautan</button><button class="btn-primary">Tutup</button></form></dialog>
+      <p id="connection" class="connection-banner" role="status" hidden></p>
+
+      <!-- VIEW 1: FULL-BLEED MAP + INTEGRATED DISPATCH DOCK -->
+      <dialog id="extras" aria-labelledby="extra-title"><h2 id="extra-title">Sumber dan edukasi</h2>
+<button id="magma-tab" class="nav-item" aria-controls="magma" aria-pressed="false" type="button">
+          <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2" />
+</svg><span>Laporan resmi MAGMA</span>
+          <span class="nav-count" id="nav-count-cap">0</span>
+        </button>
+<button id="sim3d-tab" class="nav-item" aria-controls="sim3d" aria-pressed="false" type="button">
+          <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m8 3 4 8 5-5 5 15H2L8 3z" />
+</svg><span>Simulasi gunung api 3D</span>
+          <span class="nav-count" id="nav-count-3d">3D</span>
+        </button>
+<form method="dialog"><button class="btn-secondary">Tutup</button></form></dialog>
+<section id="home" aria-labelledby="home-title">
+  <div class="home-story">
+    <div class="home-copy">
+      <p class="accent-label">Posko dan dusun</p>
+      <h1 id="home-title" tabindex="-1">Dusun mana yang belum menerima buletin terbaru?</h1>
+      <p>Posko membagikan buletin berdasarkan laporan MAGMA. Sambung Desa mencatat siapa yang sudah mengonfirmasi versi terbaru dan siapa yang perlu dihubungi lagi.</p>
+      <div class="home-actions"><button id="try-demo" class="btn-primary"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><polygon points="6 3 20 12 6 21 6 3" />
+</svg>Coba jadi petugas posko</button><button id="go-public" class="btn-secondary">Cari kabar dusun</button></div>
+    </div>
+  </div>
+  <div class="example-heading"><h2>Satu pembaruan, tiga dusun</h2><span>Contoh latihan</span></div>
+  <p class="home-example">Semua koordinator sudah menerima buletin A. Saat B terbit, konfirmasi A tetap tersimpan dan hitungan B dimulai dari nol.</p>
+  <div class="receipt-example">
+    <table><caption class="sr">Contoh penerimaan dua versi buletin</caption>
+    <thead><tr><th>Dusun</th><th>Buletin A</th><th>Buletin B · terbaru</th></tr></thead>
+    <tbody><tr><th>Utara</th><td>✓ Diterima</td><td>✓ Diterima</td></tr>
+    <tr><th>Tengah</th><td>✓ Diterima</td><td>✓ Diterima</td></tr>
+    <tr><th>Selatan</th><td>✓ Diterima</td><td>Belum dikonfirmasi</td></tr></tbody></table>
+    <p><strong>2 dari 3 dusun mengonfirmasi B.</strong> Posko perlu menghubungi koordinator Dusun Selatan.</p>
+  </div>
+  <p class="home-note">Konfirmasi menunjukkan koordinator telah menerima pesan. Posko masih perlu memastikan informasi diteruskan ke warga. Data contoh ini fiktif. Sambung Desa bukan kanal peringatan resmi PVMBG.</p>
+</section>
+<section hidden id="posko" class="posko-workspace" aria-labelledby="posko-title">
+        <!-- Left/Center Full-Height Interactive Map Stage -->
+        <button class="map-toggle" id="map-toggle" aria-expanded="false" aria-controls="posko-map" type="button">Buka peta wilayah</button>
+        <div class="map-stage" id="posko-map">
+          <div id="indonesia-map" class="indo-map" role="region" aria-label="Peta interaktif wilayah Indonesia, OpenStreetMap, dan layer WMS PVMBG"></div>
+
+          <!-- Floating Map Controls (Top-Left) -->
+          <div class="map-hud-tl" role="toolbar" aria-label="Kontrol peta dan layer">
+            <button type="button" id="layer-osm-btn" class="hud-pill" aria-pressed="true">Peta OSM</button>
+            <button type="button" id="layer-wms-btn" class="hud-pill" aria-pressed="false" title="Overlay zonasi KRB Jawa Barat PVMBG">WMS Jabar</button>
+            <span class="hud-sep" aria-hidden="true"></span>
+            <button type="button" id="map-focus-java" class="hud-pill">Jawa-Bali</button>
+            <button type="button" id="map-focus-idn" class="hud-pill">Indonesia</button>
+          </div>
+
+          <!-- Floating Zoom Controls (Top-Right) -->
+          <div class="map-hud-tr" role="group" aria-label="Zoom peta">
+            <button type="button" id="map-zoom-in" class="hud-icon" aria-label="Perbesar">+</button>
+            <button type="button" id="map-zoom-out" class="hud-icon" aria-label="Perkecil">-</button>
+          </div>
+
+          <!-- Floating Coordinate / Attribution Pill (Bottom-Left) -->
+          <div class="map-hud-bl">
+            <span id="map-hover-coords">Klik peta untuk memeriksa KRB PVMBG</span>
+            <span class="hud-muted">OSM · Natural Earth · MAGMA PVMBG</span>
+          </div>
+        </div>
+
+        <!-- Right Integrated Dispatch Dock -->
+        <aside class="dispatch-dock" aria-label="Panel kendali serah-terima posko">
+          <header class="dock-head"><svg class="ranum-art" viewBox="0 0 540 235" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<defs>
+ <linearGradient id="mist"><stop stop-color="#201c19"/><stop offset="1" stop-color="#201c19" stop-opacity="0"/></linearGradient>
+ <g id="tree"><path fill="#171619" d="M0 0l-6-2 5-31 3-4 6 34z"/><path d="M1 5V-22" stroke="#101012" stroke-width="2"/></g>
+ <g id="village-house"><path fill="#ffdfac" d="M0 0v-15l10-11 12 11V0z"/><path fill="#de8c4b" d="M22 0v-16h21V0z"/><path fill="#d7551e" d="M-4-13L9-28h24l15 15H20L9-24 1-13z"/><path fill="#302220" d="M8 0v-10h6V0zm20-6v-5h7v5z"/></g>
+</defs>
+<circle fill="#ff8529" cx="385" cy="76" r="59"/>
+<path fill="#69412c" d="M72 162L202 85l50 23 141-10 67-26 80 37v107H72z"/>
+<path fill="#b97549" d="M5 183Q168 139 230 65l32-31 25 2 35 32 41 26 63 27 114 26v65H0z"/>
+<path fill="#77432c" d="M102 170l108-64 52-72-23 52 32-34-27 57 41-62 19 51-4-27 77 60 96 36z"/>
+<path fill="#4a2c24" d="M136 177l76-38 40-36-13 31 59-62-9 30 53 45-27-10 59 33z"/>
+<path fill="#ffd4ac" d="M264 34l23 2 19 17-19-8-6 5-7-9-14 9 6-11-21 13z"/>
+<path fill="#e68b43" d="M0 132Q115 108 279 163Q436 102 540 115v120H0z"/>
+<path fill="#a65528" d="M0 164Q104 123 303 185L540 125v110H0z"/>
+<path fill="#68371f" d="M0 185Q125 143 370 210l170-20v45H0z"/>
+<path fill="#502719" d="M102 235Q324 128 540 139v96z"/>
+<g fill="none" stroke="#f4944a" stroke-width="3"><path d="M116 235Q281 154 530 154M172 235Q322 167 540 170M236 235Q342 185 540 189M318 235Q396 205 540 209"/></g>
+<use href="#tree" transform="translate(378 146) scale(1.4)"/><use href="#tree" x="362" y="148"/><use href="#village-house" x="382" y="147"/><use href="#village-house" transform="translate(433 143) scale(.8)"/><use href="#tree" x="476" y="145"/>
+<path fill="#101012" d="M0 211q76-50 191-6l77 30H0zm357 24q93-47 183-61v61z"/>
+<use href="#village-house" transform="translate(120 191) scale(1.2)"/><use href="#tree" transform="translate(106 196) scale(1.6)"/><use href="#tree" transform="translate(500 197) scale(2)"/><use href="#tree" transform="translate(470 207) scale(1.5)"/>
+<path d="M136 72q6-2 10 4 3-7 10-6m-41-14q5 0 7 4 3-5 8-5m35-8q5 0 8 4 3-5 7-5" fill="none" stroke="#ffd4a4" stroke-width="2"/>
+<path fill="url(#mist)" d="M0 0h180v235H0z"/>
+</svg>
+
+            <div class="dock-meta-row">
+              <span id="issue-code" class="accent-label" data-version="A">Buletin A</span>
+              <span id="active-info" class="muted">Memuat</span>
+            </div>
+            <p id="bulletin-name" hidden></p>
+            <h1 id="posko-title" tabindex="-1"></h1><p class="receipt-guide" id="receipt-guide" aria-live="polite"></p>
+            <p class="warn-strip" id="followup-banner" role="status" hidden>
+              <strong>Perlu dihubungi:</strong> <span id="followup-names"></span>
+            </p>
+            <div class="meter-summary"><span id="received-meter"></span></div><div class="dock-actions">
+              <button id="next" class="btn-primary" type="button" hidden></button>
+              <button id="publish" class="btn-primary" type="button" hidden>Terbitkan Buletin B</button>
+              <button id="publish-early" class="btn-secondary" type="button" hidden>Terbitkan B</button>
+              <button id="reset" class="btn-ghost-icon" type="button" disabled title="Ulangi dari Buletin A" aria-label="Ulangi latihan">
+                <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+              </button>
+            </div>
+          </header>
+
+          <!-- Dock Switcher: Roster | Tambah | Log -->
+          <div class="dock-tabs" role="tablist" aria-label="Panel posko">
+            <button type="button" class="dock-tab" id="dock-tab-roster" role="tab" aria-selected="true">Daftar dusun</button>
+            <button type="button" class="dock-tab" id="dock-tab-add" role="tab" aria-selected="false">Tambah dusun</button>
+            <button type="button" class="dock-tab" id="dock-tab-log" role="tab" aria-selected="false">Riwayat (<span id="log-count">0</span>)</button>
+          </div>
+
+          <!-- Dock Pane 1: Roster + Contextual Inspector (no dead void!) -->
+          <div id="dock-pane-roster" class="dock-pane">
+            <div class="filter-bar" role="group" aria-label="Saring status dusun">
+              <button type="button" id="filter-all" class="filter-chip" aria-pressed="true">Semua</button>
+              <button type="button" id="filter-needs" class="filter-chip" aria-pressed="false">Perlu aksi</button>
+              <button type="button" id="filter-current" class="filter-chip" aria-pressed="false">Selesai</button>
+            </div>
+            <p id="filter-result" class="sr" role="status"></p>
+
+            <ul class="roster-list" id="rows" aria-label="Daftar serah-terima dusun"></ul>
+            <p id="empty-filter" class="empty-msg" hidden></p>
+
+            <!-- Inline Contextual Hamlet Inspector -->
+            <div class="inline-inspector" id="inline-inspector" hidden>
+              <div class="insp-head">
+                <div>
+                  <h2 id="insp-title"></h2>
+                  <p id="insp-sector" class="muted"></p>
+                </div>
+                <span id="insp-status" class="status-text"></span>
+              </div>
+
+              <p id="insp-krb" class="insp-krb"></p>
+
+              <dl class="kv-compact" id="insp-history"></dl>
+
+              <details class="insp-impact-box" id="insp-impact-details">
+                <summary>
+                  <span>Dampak warga</span>
+                  <strong id="insp-impact-summary" class="stamp">0 terdampak</strong>
+                </summary>
+                <form id="insp-impact-form" class="impact-mini-form" autocomplete="off">
+                  <div class="form-grid-3">
+                    <label for="insp-imp-pop">Total warga
+                      <input id="insp-imp-pop" type="number" min="0" max="500000" required>
+                    </label>
+                    <label for="insp-imp-aff">Terdampak
+                      <input id="insp-imp-aff" type="number" min="0" max="500000" required>
+                    </label>
+                    <label for="insp-imp-evac">Mengungsi
+                      <input id="insp-imp-evac" type="number" min="0" max="500000" required>
+                    </label>
+                  </div>
+                  <button id="insp-imp-save" class="btn-secondary" type="submit">Simpan data warga</button>
+                </form>
+              </details>
+
+              <div class="insp-actions">
+                <button id="insp-ack-btn" class="btn-primary" type="button">Konfirmasi penerimaan</button>
+                <button id="insp-copy-btn" class="btn-secondary" type="button">Salin pesan</button>
+                <button id="insp-remove-btn" class="btn-ghost-icon" type="button" hidden title="Hapus dusun" aria-label="Hapus dusun">
+                  <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M19 6l-1 14H6L5 6"/></svg>
+                </button>
+              </div>
+              <button class="btn-secondary" id="invite" type="button"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><rect width="5" height="5" x="3" y="3" rx="1" />
+  <rect width="5" height="5" x="16" y="3" rx="1" />
+  <rect width="5" height="5" x="3" y="16" rx="1" />
+  <path d="M21 16h-3a2 2 0 0 0-2 2v3" />
+  <path d="M21 21v.01" />
+  <path d="M12 7v3a2 2 0 0 1-2 2H7" />
+  <path d="M3 12h.01" />
+  <path d="M12 3h.01" />
+  <path d="M12 16v.01" />
+  <path d="M16 12h1" />
+  <path d="M21 12v.01" />
+  <path d="M12 21v-1" />
+</svg>Bagikan QR koordinator</button>
+              <p id="insp-feedback" class="copy-feedback" role="status" aria-live="polite"></p>
+            </div>
+          </div>
+
+          <!-- Dock Pane 2: Add Hamlet -->
+          <div id="dock-pane-add" class="dock-pane dock-pad" hidden>
+            <form id="add-dusun-form" class="inline-form" autocomplete="off">
+              <p class="muted">Tambahkan koordinat agar prioritas KRB dicek ke PVMBG.</p>
+              <label for="add-dusun-name">Nama dusun
+                <input id="add-dusun-name" type="text" placeholder="Dusun Kaliurang" maxlength="60" required>
+              </label>
+              <label for="add-dusun-sector">Sektor wilayah
+                <input id="add-dusun-sector" type="text" placeholder="Lereng selatan 4 km" maxlength="100">
+              </label>
+              <div class="form-grid-2">
+                <label for="add-dusun-lat">Lintang
+                  <input id="add-dusun-lat" type="text" inputmode="decimal" placeholder="-7.542">
+                </label>
+                <label for="add-dusun-lng">Bujur
+                  <input id="add-dusun-lng" type="text" inputmode="decimal" placeholder="110.446">
+                </label>
+              </div>
+              <div class="form-grid-2">
+                <label for="add-dusun-pop">Total warga
+                  <input id="add-dusun-pop" type="number" min="0" max="500000" placeholder="500">
+                </label>
+                <label for="add-dusun-aff">Terdampak awal
+                  <input id="add-dusun-aff" type="number" min="0" max="500000" placeholder="120">
+                </label>
+              </div>
+              <button id="add-dusun-submit" class="btn-primary" type="submit">Tambahkan dusun</button>
+              <p id="add-dusun-feedback" class="muted" role="status" aria-live="polite"></p>
+            </form>
+          </div>
+
+          <!-- Dock Pane 3: Activity Log & Guide -->
+          <div id="dock-pane-log" class="dock-pane dock-pad" hidden>
+            <p class="muted" id="storage-note">Tersimpan di sesi server lokal</p>
+            <div id="review"></div><button class="btn-secondary" type="button" id="print-review">Cetak atau simpan PDF</button>
+            <ul class="log-list" id="activity-log"></ul>
+            <p class="empty-msg" id="empty-log">Belum ada konfirmasi tercatat</p>
+            <div class="guide-box">
+              <p class="muted" id="guide-step">Langkah 1 dari 3</p>
+              <ol class="steps" id="steps">
+                <li id="step-a"><span class="step-num" id="number-a">1</span><span id="state-a" class="sr"></span>Konfirmasi Buletin A seluruh dusun</li>
+                <li id="step-publish"><span class="step-num" id="number-publish">2</span><span id="state-publish" class="sr"></span>Terbitkan Buletin B atau rujuk CAP</li>
+                <li id="step-b"><span class="step-num" id="number-b">3</span><span id="state-b" class="sr"></span>Catat B sebagian dusun dan cek selisih</li>
+              </ol>
+            </div>
+          </div>
+        </aside>
+      </section>
+
+      <!-- VIEW 2: MAGMA & CCTV -->
+      <section id="magma" class="scroll-workspace" aria-labelledby="magma-title" hidden>
+        <header class="stage-header">
+          <div class="stage-title-group">
+            <div class="meta-crumb">
+              <span class="accent-label">Data resmi baca-saja</span>
+              <span class="crumb-sep" aria-hidden="true">/</span>
+              <a id="magma-source" href="https://magma.esdm.go.id/" target="_blank" rel="noopener noreferrer" class="crumb-link">MAGMA Indonesia, PVMBG</a>
+            </div>
+            <h1 id="magma-title" tabindex="-1">Peringatan &amp; pemantauan MAGMA</h1>
+          </div>
+
+          <div class="subtabs-pills" role="tablist" aria-label="Pilih panel data MAGMA">
+            <button type="button" class="seg-tab" id="magma-sub-cap" role="tab" aria-selected="true">Feed CAP</button>
+            <button type="button" class="seg-tab" id="magma-sub-var" role="tab" aria-selected="false">VAR &amp; CCTV</button>
+            <button type="button" class="seg-tab" id="magma-sub-loc" role="tab" aria-selected="false">Cek KRB</button>
+          </div>
+        </header>
+
+        <!-- Subpane CAP Feed -->
+        <div id="magma-pane-cap" class="magma-grid">
+          <div class="panel-card">
+            <div class="panel-card-head">
+              <div>
+                <h2>Peringatan VEN &amp; VONA</h2>
+                <p id="cap-status" class="status-line" role="status" aria-live="polite" data-state="idle">Memuat feed CAP PVMBG</p>
+              </div>
+              <button id="cap-load" class="btn-secondary" type="button">Muat ulang</button>
+            </div>
+            <dl id="cap-cache" class="meta-kv-inline" hidden>
+              <div><dt>Diambil</dt><dd id="cap-fetched"></dd></div>
+              <div><dt>Kedaluwarsa</dt><dd id="cap-expires"></dd></div>
+            </dl>
+            <ul id="cap-entries" class="feed-list" aria-label="Daftar peringatan CAP terbaru"></ul>
+          </div>
+
+          <div class="panel-card" id="map-inspector">
+            <div id="map-insp-empty" class="empty-msg">Pilih laporan untuk membaca rincian dan menjadikannya rujukan posko.</div>
+            <div id="map-insp-body" class="cap-detail-body" hidden>
+              <div class="panel-card-head">
+                <div>
+                  <span class="accent-label" id="map-insp-kicker">Rincian CAP</span>
+                  <h2 id="map-insp-title"></h2>
+                </div>
+                <div class="action-row">
+                  <button id="map-insp-bridge" type="button" class="btn-primary" hidden>Jadikan rujukan posko</button>
+                  <a id="map-insp-link" class="btn-secondary" href="https://magma.esdm.go.id/" target="_blank" rel="noopener noreferrer" hidden>Buka di MAGMA</a>
+                </div>
+              </div>
+              <p id="map-insp-summary"></p>
+              <div id="map-insp-params" class="param-chips"></div>
+              <pre id="map-insp-instruction" class="code-prose" hidden></pre>
+            </div>
+          </div>
+        </div>
+
+        <!-- Subpane VAR + Visual CCTV + Multibencana -->
+        <div id="magma-pane-var" class="var-layout" hidden>
+          <div class="panel-card">
+            <div class="var-toolbar">
+              <div id="v2-volcano-picker" class="picker-wrap" hidden>
+                <label for="v2-volcano-select">Gunung api aktif (API V2)</label>
+                <select id="v2-volcano-select"></select>
+              </div>
+              <div class="action-row">
+                <button id="magma-load" class="btn-primary" type="button">Muat laporan VAR</button>
+                <button id="v2-visual-load" class="btn-secondary" type="button" hidden>Kamera CCTV</button>
+                <button id="v2-hazards-load" class="btn-secondary" type="button" hidden>Multibencana</button>
+              </div>
+            </div>
+
+            <p id="magma-status" class="status-line" role="status" aria-live="polite" data-state="idle">Siap memuat laporan VAR PVMBG</p>
+            <dl id="magma-cache" class="meta-kv-inline" hidden>
+              <div><dt>Diambil</dt><dd id="magma-fetched"></dd></div>
+              <div><dt>Kedaluwarsa</dt><dd id="magma-expires"></dd></div>
+            </dl>
+
+            <section id="v2-hazards-section" class="sub-section" hidden>
+              <h3>Ringkasan multibencana Indonesia</h3>
+              <div id="v2-hazards-body" class="hazards-digest"></div>
+            </section>
+
+            <section id="v2-visual-section" class="sub-section" hidden>
+              <div class="sub-section-head">
+                <h3>Kamera visual kawah (CCTV / IRCAM)</h3>
+                <button id="v2-visual-all" type="button" class="text-link">Lihat semua kamera aktif</button>
+              </div>
+              <p id="v2-visual-status" class="muted" hidden></p>
+              <div id="v2-visual-grid" class="visual-grid"></div>
+            </section>
+
+            <section id="magma-results" class="sub-section" hidden>
+              <h3>Laporan aktivitas gunung api</h3>
+              <ul id="magma-reports" class="var-list" aria-label="Laporan gunung api"></ul>
+            </section>
+          </div>
+
+          <section class="panel-card magma-training" id="magma-training" aria-labelledby="magma-training-title" hidden>
+            <div class="panel-card-head">
+              <h2 id="magma-training-title">Serah-terima latihan</h2>
+              <span id="magma-training-count" class="muted" hidden></span>
+            </div>
+            <p id="magma-training-version" class="muted"></p>
+            <ul id="magma-training-rows" class="kv-list" aria-label="Catatan penerimaan latihan"></ul>
+            <form id="magma-confirm-form" class="inline-form" autocomplete="off" hidden>
+              <div class="form-grid-2">
+                <label for="magma-report-choice">Nomor laporan
+                  <select id="magma-report-choice" name="reportId" required></select>
+                </label>
+                <label for="magma-dusun-choice">Dusun
+                  <select id="magma-dusun-choice" name="dusunId" required></select>
+                </label>
+              </div>
+              <p id="magma-training-hint" class="warn-text" hidden></p>
+              <button id="magma-confirm" type="submit" class="btn-primary" disabled>Konfirmasi latihan</button>
+            </form>
+            <p id="magma-training-blocked" class="muted" hidden></p>
+            <p id="magma-training-feedback" class="copy-feedback" role="status" aria-live="polite"></p>
+          </section>
+        </div>
+
+        <!-- Subpane Location KRB -->
+        <div id="magma-pane-loc" class="magma-grid" hidden>
+          <div class="panel-card">
+            <h2>Cek zona KRB koordinat</h2>
+            <div class="preset-links" role="group" aria-label="Contoh wilayah">
+              <button type="button" class="btn-chip text-chip" data-lat="-7.542" data-lng="110.446">Merapi</button>
+              <button type="button" class="btn-chip text-chip" data-lat="-8.180" data-lng="112.960">Semeru</button>
+              <button type="button" class="btn-chip text-chip" data-lat="-6.140" data-lng="105.840">Krakatau</button>
+              <button type="button" class="btn-chip text-chip" data-lat="-6.988" data-lng="106.550">Palabuhanratu</button>
+            </div>
+            <form id="location-form" class="inline-form" autocomplete="off">
+              <div class="form-grid-2">
+                <label for="loc-lat">Lintang
+                  <input id="loc-lat" name="lat" type="text" inputmode="decimal" value="-7.542" required>
+                </label>
+                <label for="loc-lng">Bujur
+                  <input id="loc-lng" name="lng" type="text" inputmode="decimal" value="110.446" required>
+                </label>
+              </div>
+              <button id="loc-submit" type="submit" class="btn-primary">Periksa zona bahaya</button>
+            </form>
+            <p id="loc-status" class="status-line" role="status" aria-live="polite" data-state="idle">Siap memeriksa KRB PVMBG</p>
+          </div>
+
+          <div class="panel-card" id="loc-result" hidden>
+            <div class="panel-card-head">
+              <div>
+                <span class="accent-label">Profil KRB PVMBG</span>
+                <h2 id="loc-area-name"></h2>
+              </div>
+              <span id="loc-area-coords" class="stamp muted"></span>
+            </div>
+            <dl class="kv-table" id="loc-hazards"></dl>
+            <div class="action-row">
+              <button id="loc-copy-brief" type="button" class="btn-secondary">Salin ringkasan</button>
+              <span id="loc-copy-status" class="copy-feedback" role="status" aria-live="polite"></span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW 3: KOORDINATOR DUSUN -->
+      <section id="dusun" class="scroll-workspace" aria-labelledby="dusun-title" hidden>
+        <header class="stage-header">
+          <div class="stage-title-group">
+            <span class="accent-label">Koordinator dusun</span>
+            <h1 id="dusun-title" tabindex="-1">Pesan dari posko</h1>
+          </div>
+        </header>
+
+        <div class="coord-grid">
+          <div class="panel-card">
+            <div class="fields-stack">
+              <label for="dusun-select">Dusun
+                <select id="dusun-select" disabled></select>
+              </label>
+              <label for="version-select">Pilih buletin
+                <select id="version-select" disabled></select>
+              </label>
+            </div>
+            <ul class="roster-list" id="quick-dusun" aria-label="Pilih dusun cepat"></ul>
+          </div>
+
+          <article class="panel-card dispatch-card">
+            <div class="letter-from"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M21.2 8.4c.5.38.8.97.8 1.6v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V10a2 2 0 0 1 .8-1.6l8-6a2 2 0 0 1 2.4 0l8 6Z" />
+  <path d="m22 10-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 10" />
+</svg>Buletin latihan</div><div id="bulletin" class="bulletin"></div>
+            <div class="action-row">
+              <button id="confirm" class="btn-primary" type="button" disabled>Konfirmasi penerimaan</button>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- VIEW 4: MODEL 3D GUNUNG & SIMULASI WAKTU ALIRAN -->
+      <section id="sim3d" class="posko-workspace sim3d-workspace" aria-labelledby="sim3d-title" hidden>
+        <div class="map-stage sim3d-stage">
+          <canvas id="sim3d-canvas" class="sim3d-canvas" aria-label="Peta topografi gunung api tiga dimensi dan estimasi waktu tempuh aliran"></canvas>
+          <div id="sim3d-labels" class="sim3d-labels" aria-label="Titik permukiman dalam ruang 3D"></div>
+          <div id="sim3d-fallback" class="sim3d-fallback" hidden>
+            <p>WebGL tidak tersedia pada peramban ini. Ringkasan perhitungan jarak dan estimasi waktu tempuh tetap tersedia di panel kanan.</p>
+          </div>
+
+          <div class="map-hud-tl" role="toolbar" aria-label="Kontrol kamera 3D">
+            <button type="button" id="sim3d-cam-oblique" class="hud-pill" aria-pressed="true">Perspektif</button>
+            <button type="button" id="sim3d-cam-top" class="hud-pill" aria-pressed="false">Dari atas</button>
+            <span class="hud-sep" aria-hidden="true"></span>
+            <button type="button" id="sim3d-cutaway-btn" class="hud-pill" aria-pressed="false">Belah ruang magma</button>
+          </div>
+
+          <div class="map-hud-bl">
+            <span id="sim3d-elev-info">Puncak 2.400 m mdpl · Eksagerasi 2.55x</span>
+            <span class="hud-muted">Geser untuk memutar · Cubit untuk memperbesar</span>
+          </div>
+        </div>
+
+        <aside class="dispatch-dock" aria-label="Kendali simulasi waktu tempuh aliran gunung api">
+          <header class="dock-head">
+            <div class="dock-meta-row">
+              <span class="accent-label">Simulasi topografi 3D</span>
+              <span id="sim3d-magma-badge" class="muted">Simulasi lokal</span>
+            </div>
+            <h1 id="sim3d-title" tabindex="-1">Gunung Ranum (Simulasi)</h1>
+            <p class="warn-strip" id="sim3d-disclaimer">
+              <strong>Bukan prakiraan resmi PVMBG.</strong> Simulasi edukasi estimasi waktu aliran di lembah berdasarkan kemiringan dan laju aliran.
+            </p>
+          </header>
+
+          <div class="dock-pane dock-pad sim3d-controls">
+            <label for="sim3d-volcano-select">Model gunung api
+              <select id="sim3d-volcano-select"></select>
+            </label>
+
+            <div class="sim3d-param-group">
+              <span class="nav-label">Jenis aliran vulkanik</span>
+              <div class="seg-row" role="group" aria-label="Pilih jenis aliran">
+                <button type="button" class="filter-chip sim3d-regime-btn" data-regime="lava" aria-pressed="true">Lava (jam)</button>
+                <button type="button" class="filter-chip sim3d-regime-btn" data-regime="lahar" aria-pressed="false">Lahar</button>
+                <button type="button" class="filter-chip sim3d-regime-btn" data-regime="apg" aria-pressed="false">APG</button>
+              </div>
+            </div>
+
+            <div class="sim3d-param-group">
+              <span class="nav-label">Intensitas efusi / debit</span>
+              <div class="seg-row" role="group" aria-label="Pilih skala intensitas">
+                <button type="button" class="filter-chip sim3d-int-btn" data-intensity="low" aria-pressed="false">Rendah</button>
+                <button type="button" class="filter-chip sim3d-int-btn" data-intensity="medium" aria-pressed="true">Sedang</button>
+                <button type="button" class="filter-chip sim3d-int-btn" data-intensity="high" aria-pressed="false">Tinggi</button>
+              </div>
+            </div>
+
+            <div class="sim3d-playback">
+              <div class="sim3d-play-top">
+                <div class="action-row">
+                  <button type="button" id="sim3d-play" class="btn-primary">Putar aliran</button>
+                  <button type="button" id="sim3d-speed" class="btn-secondary">30x</button>
+                  <button type="button" id="sim3d-reset" class="btn-ghost-icon" title="Ulang waktu ke 0" aria-label="Reset waktu simulasi">
+                    <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+                  </button>
+                </div>
+                <strong id="sim3d-clock" class="stamp">t = 0 mnt</strong>
+              </div>
+              <input id="sim3d-time-slider" class="sim3d-slider" type="range" min="0" max="100" step="0.5" value="0" aria-label="Garis waktu simulasi aliran">
+            </div>
+
+            <div class="sim3d-eta-wrap">
+              <div class="sim3d-eta-head">
+                <span class="nav-label">Estimasi tiba di permukiman</span>
+                <span id="sim3d-regime-summary" class="muted"></span>
+              </div>
+              <ul id="sim3d-eta-list" class="roster-list" aria-label="Daftar estimasi waktu tempuh per dusun"></ul>
+              <p id="sim3d-route-note" class="insp-krb"></p>
+            </div>
+          </div>
+        </aside>
+      </section>
+
+      <!-- VIEW 5: PANTAU PUBLIK LUAR WILAYAH TERDAMPAK -->
+      <section id="publik" class="scroll-workspace" aria-labelledby="publik-title" hidden>
+        <header class="citizen-head">
+          <div class="village-copy">
+            <strong class="accent-label"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" />
+  <path d="M12 16v-4" />
+  <path d="M12 8h.01" />
+</svg>Data latihan</strong>
+            <h1 id="publik-title" tabindex="-1">Kabar dari posko</h1>
+            <p id="publik-disclaimer">Cek jumlah warga terdampak di dusunmu.</p>
+          </div>
+        </header>
+        <div class="publik-toolbar">
+          <label for="publik-region-select">Wilayah latihan<span class="control-icon"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" />
+  <circle cx="12" cy="10" r="3" />
+</svg><select id="publik-region-select"><option>Memuat wilayah…</option></select></span></label>
+          <label for="publik-search">Cari dusun<span class="control-icon"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8" />
+  <path d="m21 21-4.3-4.3" />
+</svg><input id="publik-search" type="search" maxlength="60" placeholder="Ketik nama dusun"></span></label>
+          <button class="btn-secondary" id="clear-search" hidden>Hapus pencarian</button>
+        </div>
+        <div class="citizen-meta"><span>Dimuat <span id="publik-updated">…</span></span><span id="publik-sync-pill"></span><button class="btn-secondary" id="big-type" aria-pressed="false">Perbesar teks</button></div>
+        <p class="muted" id="publik-attribution">MAGMA Indonesia, PVMBG · Bukan kanal peringatan resmi PVMBG.</p>
+        <div id="load-problem" class="warn-strip" role="status" hidden>Data belum berhasil dimuat. Periksa koneksi internet. <button class="btn-secondary" id="retry-public">Coba lagi</button></div>
+        <div id="citizen-loading" aria-label="Memuat kabar dusun" role="status"><span>Memuat kabar dusun…</span></div><div id="citizen-results" hidden>
+          <div class="panel-card">
+            <h2 id="publik-subtitle" aria-live="polite"></h2>
+            <ul id="publik-rows" class="publik-list" aria-label="Laporan dusun"></ul>
+            <p id="publik-empty" class="empty-msg" hidden>Dusun tidak ditemukan. Coba ketik sebagian namanya atau pilih wilayah lain.</p>
+          </div>
+          <div class="action-row" id="share-resident">
+            <button id="publik-copy-summary" class="btn-primary"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2" ry="2" />
+  <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" />
+</svg>Salin kabar untuk keluarga</button>
+            <button id="publik-copy-link" class="btn-secondary"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" />
+  <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" />
+</svg>Salin tautan</button>
+          </div>
+          <details class="panel-card"><summary id="total-region">Jumlah seluruh wilayah</summary>
+          <div class="publik-metrics" role="region" aria-label="Ringkasan jumlah warga wilayah">
+            <div class="metric-cell">
+              <span class="metric-label">Warga terdampak</span>
+              <strong id="publik-affected" class="metric-value stamp metric-accent">0</strong>
+              <span id="publik-affected-pct" class="muted">0% dari warga terdata</span>
+            </div>
+            <div class="metric-cell">
+              <span class="metric-label">Sudah mengungsi</span>
+              <strong id="publik-evacuated" class="metric-value stamp metric-ok">0</strong>
+              <span class="muted">Tercatat mengungsi</span>
+            </div>
+            <div class="metric-cell">
+              <span class="metric-label">Belum mengungsi</span>
+              <strong id="publik-remaining" class="metric-value stamp metric-warn">0</strong>
+              <span class="muted">Terdampak belum mengungsi</span>
+            </div>
+            <div class="metric-cell">
+              <span class="metric-label">Jumlah warga</span>
+              <strong id="publik-population" class="metric-value stamp">0</strong>
+              <span id="publik-dusun-total" class="muted">0 dusun terpantau</span>
+            </div>
+          </div>
+          </details>
+          <details class="panel-card"><summary>Informasi dari posko</summary>
+            <dl class="kv-table" id="publik-status-table"></dl>
+            <p id="publik-magma-note"></p>
+            <div class="action-row"><button id="publik-open-magma" class="btn-secondary">Lihat laporan MAGMA</button><button id="publik-open-3d" class="btn-secondary">Lihat simulasi gunung api</button></div>
+          </details>
+        </div>
+        
+        
+        
+      </section>
+
+      <p id="message" class="toast-bar" role="status" aria-live="polite"></p>
+    <dialog id="tour" aria-label="Latihan penerimaan buletin"><div id="tour-body"></div><button type="button" id="end-tour" class="btn-secondary">Keluar dari latihan</button></dialog>
+</main>
+  </div>
+</body>
+</html>
+

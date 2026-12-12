@@ -1,0 +1,13 @@
+{
+  "framework": null,
+  "buildCommand": "node scripts/build.mjs",
+  "outputDirectory": "public",
+  "rewrites": [
+    {"source": "/api/:route*", "destination": "/api/handler?sdpath=:route*"}
+  ],
+  "headers": [{"source": "/(.*)", "headers": [
+    {"key":"Referrer-Policy","value":"no-referrer"},
+    {"key":"X-Content-Type-Options","value":"nosniff"},
+    {"key":"Content-Security-Policy","value":"default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://tile.openstreetmap.org https://*.tile.openstreetmap.org; object-src 'none'; base-uri 'none'; frame-ancestors 'none'"}
+  ]}]
+}

@@ -1,0 +1,21 @@
+{
+  "name": "sambung-desa",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node server.mjs",
+    "test": "node --test",
+    "build": "node scripts/build.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@fontsource-variable/plus-jakarta-sans": "5.3.1",
+    "leaflet": "1.9.4",
+    "lucide-static": "0.468.0",
+    "qrcode-generator": "2.0.4",
+    "three": "0.187.0"
+  }
+}

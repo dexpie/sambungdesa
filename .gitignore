@@ -1,0 +1,11 @@
+# Kredensial/config privat dan artefak build
+.env
+.env.*
+!.env.example
+node_modules/
+/dist/
+
+.agents/
+.vercel/
+*.log
+DESIGN.md
