@@ -1836,3 +1836,11 @@ body[data-page=home] :is(.sidebar-group,.sidebar-footer,.sse-indicator){display:
  .receipt-example :is(td,th){padding:11px 5px;font-size:12px}
  .receipt-example td:last-child{width:41%}
 }
+#home #go-public{order:-1}
+#home #try-demo{border-color:var(--line-control);color:var(--ink);background:var(--surface)}
+#coordinator-entry p,#login-form p{line-height:1.65;color:var(--secondary)}
+#coordinator-entry p{margin:15px 0}
+#login-form label{display:grid;gap:8px}
+#logout{margin:10px 0}
+@media(max-width:700px){#home .home-actions{display:flex;flex-direction:column}}
+@media(min-width:701px){#home .home-actions{display:flex;align-items:center}}

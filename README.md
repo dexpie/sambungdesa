@@ -6,13 +6,24 @@ Sambung Desa membantu posko menemukan koordinator dusun yang belum mengonfirmasi
 
 ## Coba alur utama
 
-Setelah aplikasi berjalan, buka **Beranda → Coba jadi petugas posko** atau [demo lokal](http://127.0.0.1:4173/?view=demo). Pada situs daring tambahkan `?view=demo` ke URL utama. Latihan ini menggunakan data fiktif dan tidak mengubah catatan bersama.
+Setelah aplikasi berjalan, buka **Beranda → Coba demo** atau [demo lokal](http://127.0.0.1:4173/?view=demo). Pada situs daring tambahkan `?view=demo` ke URL utama. Latihan ini menggunakan data fiktif dan tidak mengubah catatan bersama.
 
 1. Ketiga dusun sudah mengonfirmasi A. Terbitkan B dan lihat hitungannya kembali ke nol.
 2. Setelah dua konfirmasi masuk, pilih koordinator yang perlu dihubungi. Dusun Selatan masih di A.
 3. Beralih peran menjadi koordinator Selatan dan konfirmasikan B. Hitungan berubah menjadi tiga dari tiga.
 
 Konfirmasi hanya menunjukkan penerimaan oleh koordinator. Informasi masih perlu diteruskan kepada warga. Aplikasi ini bukan kanal peringatan resmi PVMBG.
+
+## Pilih jalur masuk
+
+| Pengguna | Cara masuk | Kegiatan |
+| --- | --- | --- |
+| Warga | Cari kabar dusun, tanpa login | Pilih wilayah dan salin ringkasan untuk keluarga |
+| Petugas | Posko, masukkan kode pada versi daring | Pantau konfirmasi, bagikan QR dan periksa riwayat |
+| Koordinator | Buka tautan atau pindai QR dari posko | Baca dan konfirmasi satu versi untuk satu dusun |
+| Penilai | Coba demo, tanpa login | Jalankan latihan terpisah tanpa mengubah sesi bersama |
+
+Kode petugas berlaku di tab saat ini. Pemegang tautan QR dapat mengonfirmasi tanpa akun pribadi. Mode lokal membuka semua peran untuk latihan. Mode daring memerlukan konfigurasi terpisah pada [panduan Vercel](docs/VERCEL.md). Gunakan data fiktif.
 
 ## Fitur utama
 

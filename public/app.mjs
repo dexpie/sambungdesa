@@ -765,6 +765,11 @@ function applySimulationData(next) {
 
 /* ---------------- ROLE SWITCHING & SSE ---------------- */
 function showRole(role, target = null) {
+  if(document.body.classList.contains('viewer') && ['posko','dusun'].includes(role)){
+    $('extras').close();
+    $(role==='posko'?'login':'coordinator-entry').showModal();
+    return;
+  }
   const returningToSim = currentRole === 'magma' && role !== 'magma';
   if (currentRole === 'sim3d' && role !== 'sim3d') {
     stopSim3DPlayback();
@@ -865,7 +870,10 @@ async function mutate(endpoint, payload, success) {
       renderRoster();
       renderInlineInspector();
     }
-    if (returning) showRole('posko');
+    if (returning) {
+      showRole('posko');
+      success='Konfirmasi tercatat. Kembali ke tampilan posko.';
+    }
     report(success);
   } catch (error) {
     if (error.name === 'TypeError' || error.name === 'TimeoutError') connection(true);
@@ -2320,13 +2328,18 @@ $('print-review').onclick=()=>window.print();
 const access = await fetch('/api/access').then(r=>r.json()).catch(()=>({admin:false,hosted:true}));
 function applyAccess(admin){
   document.body.classList.toggle('viewer',!admin);
-  $('staff').hidden=admin;
-  if(!admin)$('posko').prepend($('staff'));
+  $('logout').hidden=!admin || !access.hosted;
   $('preset-select').hidden=!admin;
-  $('dusun-tab').hidden=!admin;
+  $('dusun-tab').hidden=false;
 }
 applyAccess(access.admin);
-$('staff').onclick=()=>$('login').showModal();
+$('logout').onclick=()=>{
+  staffKey='';
+  applyAccess(false);
+  showRole('home');
+  report('Akses petugas berakhir.');
+};
+$('login').onclose=()=>{$('staff-code').value='';$('login-status').textContent='';};
 $('cancel-login').onclick=()=>{$('staff-code').value='';$('login').close();};
 $('login-form').onsubmit=async e=>{
   e.preventDefault();
@@ -2366,8 +2379,9 @@ if (startPreset && ['ranum', 'merapi', 'semeru'].includes(startPreset)) {
 $('publik-search').value=(startParams.get('dusun')||'').slice(0,60);
 const requestedView=startParams.get('view');
 const startView=['posko','magma','sim3d','publik','dusun'].includes(requestedView)
-  ? requestedView==='dusun' && !access.admin ? 'publik' : requestedView
+  ? requestedView
   : startParams.has('dusun') || startPreset ? 'publik' : 'home';
+if(!access.admin && ['posko','dusun'].includes(startView))showRole('home');
 showRole(startView);
 setInterval(() => {
   if (!sseActive && currentRole !== 'magma') void refresh();

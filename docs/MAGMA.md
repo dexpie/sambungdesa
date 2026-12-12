@@ -51,3 +51,7 @@ Halaman awal Warga memisahkan pencarian dusun dari total wilayah. Pada HP gunaka
 - Plus Jakarta Sans Variable 5.3.1 (paket Fontsource, https://fontsource.org/fonts/plus-jakarta-sans), SIL Open Font License 1.1 di public/jakarta-LICENSE.txt.
 - Lucide Static 0.468.0 (https://lucide.dev), ikon SVG tertanam, ISC dan MIT di public/lucide-LICENSE.txt.
 - Codex membantu desain, ilustrasi desa SVG, pengembangan tema, penyesuaian navigasi dan pengujian browser lokal. Angka dan ilustrasi latihan bukan data kejadian nyata.
+
+
+## Produksi demo
+Codex membantu penulisan naskah, animasi, penyuntingan, dan verifikasi. Video memakai cuplikan antarmuka lokal, tampilan ponsel yang disimulasikan di browser, narasi sintetis bahasa Indonesia (Microsoft Edge, Gadis), musik instrumental generatif, dan FFmpeg. Cuplikan feed MAGMA Indonesia, PVMBG bertanggal 13 Desember 2026 adalah rekaman historis. Gunung Ranum serta seluruh angka penerimaan dalam demo adalah latihan fiktif.

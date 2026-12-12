@@ -46,7 +46,7 @@
           <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="9" cy="7" r="4"/><path d="M2 21v-2c0-6 14-6 14 0v2M16 4q7 3 0 7m2 4q4 1 4 6"/></svg><span>Warga</span>
           <span class="nav-count" id="nav-count-publik">0</span>
         </button>
-<button id="posko-tab" class="nav-item" aria-controls="posko" aria-pressed="true" type="button">
+<button id="posko-tab" class="nav-item" aria-controls="posko" aria-pressed="false" type="button">
           <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M4.9 16.1C1 12.2 1 5.8 4.9 1.9" />
   <path d="M7.8 4.7a6.14 6.14 0 0 0-.8 7.5" />
   <circle cx="12" cy="9" r="2" />
@@ -120,13 +120,13 @@
     <!-- Main Full-Height Stage -->
     <main class="stage" id="main" tabindex="-1">
       <noscript>Aktifkan JavaScript untuk menjalankan Sambung Desa.</noscript>
-      <button type="button" hidden class="btn-secondary" id="staff">Masuk sebagai petugas</button>
-      <dialog id="login"><form id="login-form"><label>Kode akses petugas<input type="password" id="staff-code" required autocomplete="current-password"></label><button class="btn-primary">Masuk</button><button type="button" id="cancel-login" class="btn-secondary">Batal</button><p id="login-status"></p></form></dialog>
+      <dialog id="coordinator-entry" aria-labelledby="coordinator-heading"><h2 id="coordinator-heading">Masuk sebagai koordinator</h2><p>Pindai kode QR dengan kamera HP atau buka tautan yang dikirim petugas posko.</p><p>Nama dusun dan versi buletin sudah ditentukan. Jika tautan kedaluwarsa, minta QR baru dari posko.</p><form method="dialog"><button class="btn-primary">Mengerti</button></form></dialog>
+      <dialog id="login"><form id="login-form"><h2>Masuk sebagai petugas</h2><p>Gunakan kode dari pengelola posko. Untuk melihat kabar dusun, kamu tidak perlu masuk.</p><label>Kode akses petugas<input type="password" id="staff-code" required autocomplete="current-password"></label><button class="btn-primary">Masuk</button><button type="button" id="cancel-login" class="btn-secondary">Batal</button><p id="login-status" role="status"></p></form></dialog>
       <dialog id="invite-box"><form method="dialog"><h2 id="qr-title"></h2><img id="qr-picture" alt="QR penerimaan buletin"><p id="qr-note"></p><a target="_blank" rel="noreferrer" id="qr-link">Buka sebagai koordinator</a><button type="button" id="qr-copy" class="btn-secondary">Salin tautan</button><button class="btn-primary">Tutup</button></form></dialog>
       <p id="connection" class="connection-banner" role="status" hidden></p>
 
       <!-- VIEW 1: FULL-BLEED MAP + INTEGRATED DISPATCH DOCK -->
-      <dialog id="extras" aria-labelledby="extra-title"><h2 id="extra-title">Sumber dan edukasi</h2>
+      <dialog id="extras" aria-labelledby="extra-title"><h2 id="extra-title">Sumber dan edukasi</h2><button id="logout" hidden class="btn-secondary">Keluar dari akses petugas</button>
 <button id="magma-tab" class="nav-item" aria-controls="magma" aria-pressed="false" type="button">
           <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2" />
 </svg><span>Laporan resmi MAGMA</span>
@@ -143,9 +143,9 @@
     <div class="home-copy">
       <p class="accent-label">Posko dan dusun</p>
       <h1 id="home-title" tabindex="-1">Dusun mana yang belum menerima buletin terbaru?</h1>
-      <p>Posko membagikan buletin berdasarkan laporan MAGMA. Sambung Desa mencatat siapa yang sudah mengonfirmasi versi terbaru dan siapa yang perlu dihubungi lagi.</p>
-      <div class="home-actions"><button id="try-demo" class="btn-primary"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><polygon points="6 3 20 12 6 21 6 3" />
-</svg>Coba jadi petugas posko</button><button id="go-public" class="btn-secondary">Cari kabar dusun</button></div>
+      <p>Petugas posko merujuk laporan MAGMA. Setiap kali buletin diperbarui, Sambung Desa menunjukkan koordinator dusun yang perlu dihubungi lagi.</p>
+      <div class="home-actions"><button id="try-demo" class="btn-secondary"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><polygon points="6 3 20 12 6 21 6 3" />
+</svg>Coba demo</button><button id="go-public" class="btn-primary">Cari kabar dusun</button></div>
     </div>
   </div>
   <div class="example-heading"><h2>Satu pembaruan, tiga dusun</h2><span>Contoh latihan</span></div>
