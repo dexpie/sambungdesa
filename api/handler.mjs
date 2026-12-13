@@ -41,6 +41,7 @@ export default async function handler(req,res){
     const route=u.searchParams.get('sdpath') || u.pathname.slice(5);
     if(!/^[a-z0-9/-]+$/.test(route))return fail();
     u.searchParams.delete('sdpath');
+    u.searchParams.delete('route'); // Vercel catch-all rewrite metadata
     req.url='/api/'+route+u.search;
     const endpoint=new URL('/rest/v1/sambung_desa_demo?id=eq.1',base);
     async function rows(payload){
@@ -59,7 +60,8 @@ export default async function handler(req,res){
         endpoint.searchParams.set('revision','eq.'+row.revision);
         return (await rows({session_data:session,epoch,revision:row.revision+1})).length===1;
       }};
-    const app=createApp({hosted,initialSavedState:row.session_data,publicMagma,magmaV2});
+    const app=createApp({hosted,initialSavedState:row.session_data,publicMagma,magmaV2,
+      magma:()=>magmaV2.getVolcanoVar(magmaV2.defaultCode)});
     await app.listeners('request')[0](req,res);
   }catch{if(!res.headersSent)fail();else res.end();}
 }

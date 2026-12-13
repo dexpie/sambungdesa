@@ -1504,7 +1504,7 @@ async function loadMagma() {
       mapPinCoords = { lat: picked.lat, lng: picked.lng };
       renderMap();
     }
-    const endpoint = selectedCode ? '/api/magma/var?' + new URLSearchParams({ code: selectedCode }) : '/api/magma/volcano';
+    const endpoint = selectedCode ? '/api/magma/var?' + new URLSearchParams({ code: selectedCode }) : magmaV2Enabled ? '/api/magma/var' : '/api/magma/volcano';
     const res = await fetch(endpoint, { cache: 'no-store', signal: AbortSignal.timeout(20_000) });
     const result = readMagmaPayload(await res.json(), res.status);
     renderMagma(result.status, result.payload);
