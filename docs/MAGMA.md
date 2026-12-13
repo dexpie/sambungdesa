@@ -16,7 +16,7 @@ Untuk hasil build, pakai `node --env-file=.env dist/server.mjs` dari akar proyek
 
 ## Vercel
 
-Untuk deployment serverless, jalankan juga `docs/vercel-magma.sql` pada proyek Supabase yang sama, lalu isi environment variable server `MAGMA_ENABLED=true`, `MAGMA_APP_ID`, `MAGMA_SECRET_KEY`, dan `MAGMA_VOLCANO_CODE`. Simpan kredensial hanya di Production. Vercel memakai tabel ledger bersama dengan pembaruan revisi atomik; bearer disimpan terenkripsi dengan kunci turunan dari kredensial. Cache laporan VAR bawaan dan batas 24 pembacaan per 24 jam dibagi antar-instance. Jika pembaruan ledger bersamaan terjadi, permintaan gagal dengan aman dan bisa dicoba lagi setelah beberapa detik; permintaan login tidak diulang dalam satu jam.
+Untuk deployment serverless, jalankan juga `docs/vercel-magma.sql` pada proyek Supabase yang sama, lalu isi environment variable server `MAGMA_ENABLED=true`, `MAGMA_APP_ID`, `MAGMA_SECRET_KEY`, dan `MAGMA_VOLCANO_CODE`. Kode Merapi pada API adalah `MER`. Simpan kredensial hanya di Production. Vercel memakai tabel ledger bersama dengan pembaruan revisi atomik; bearer disimpan terenkripsi dengan kunci turunan dari kredensial. Cache laporan VAR bawaan dan batas 24 pembacaan per 24 jam dibagi antar-instance. Jika pembaruan ledger bersamaan terjadi, permintaan gagal dengan aman dan bisa dicoba lagi setelah beberapa detik; permintaan login tidak diulang dalam satu jam.
 
 ## Sumber dan kuota
 

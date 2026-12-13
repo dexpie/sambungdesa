@@ -33,6 +33,7 @@ export const unavailableMagma = () => response('unavailable', null, 'local_unava
 const plainCredential = (v) => typeof v === 'string' && /^[\x21-\x7e]{1,512}$/.test(v);
 const tokenText = (v) => typeof v === 'string' && /^[\x21-\x7e]{1,4096}$/.test(v);
 const volcanoCode = (v) => typeof v === 'string' && /^[A-Z0-9]{2,10}$/.test(v);
+const canonicalVolcanoCode = (v) => v === 'MERAPI' ? 'MER' : v;
 const noticeText = (v) => typeof v === 'string' && /^\d{1,24}$/.test(v);
 const plainName = (v) => typeof v === 'string' && v.trim().length > 0 && v.length <= 160;
 const officialHosts = new Set(['vsi.esdm.go.id', 'magma.esdm.go.id', 'magma.vsi.esdm.go.id']);
@@ -603,7 +604,8 @@ export function createMagmaV2Client({ appId, secret, defaultCode = null, store, 
 
 export function configureMagma(env = process.env) {
   if (env.MAGMA_ENABLED !== 'true') return async () => disabledMagma();
-  const { MAGMA_APP_ID: appId, MAGMA_SECRET_KEY: secret, MAGMA_VOLCANO_CODE: code } = env;
+  const { MAGMA_APP_ID: appId, MAGMA_SECRET_KEY: secret } = env;
+  const code = canonicalVolcanoCode(env.MAGMA_VOLCANO_CODE);
   if (!plainCredential(appId) || !plainCredential(secret) || !volcanoCode(code)) {
     return async () => disabledMagma('configuration_incomplete');
   }
@@ -624,7 +626,8 @@ export function configureMagmaV2(env = process.env, sharedStore = null) {
       getVisualImage: async () => ({ ok: false, status: 503 }),
     };
   }
-  const { MAGMA_APP_ID: appId, MAGMA_SECRET_KEY: secret, MAGMA_VOLCANO_CODE: code } = env;
+  const { MAGMA_APP_ID: appId, MAGMA_SECRET_KEY: secret } = env;
+  const code = canonicalVolcanoCode(env.MAGMA_VOLCANO_CODE);
   if (!plainCredential(appId) || !plainCredential(secret)) {
     return {
       enabled: false,

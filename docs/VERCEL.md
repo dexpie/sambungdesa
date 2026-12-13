@@ -9,7 +9,7 @@ Di Vercel pilih root proyek, preset Other dan pengaturan vercel.json. Pasang var
 - SD_STAFF_KEY berisi rahasia acak khusus petugas minimal 32 karakter. Bisa dibuat lokal dengan perintah node -e "console.log(require('node:crypto').randomBytes(32).toString('hex'))"
 - MAGMA_ENABLED bernilai `true`
 - MAGMA_APP_ID dan MAGMA_SECRET_KEY dari kredensial tim MAGMA
-- MAGMA_VOLCANO_CODE berisi kode gunung untuk VAR bawaan, misalnya `MERAPI`
+- MAGMA_VOLCANO_CODE berisi kode gunung untuk VAR bawaan, misalnya `MER` untuk Merapi
 
 Isi kredensial MAGMA hanya di environment **Production** Vercel. Jangan gunakan kunci MAGMA untuk petugas. Jangan unggah `.env`, dan jangan pasang kunci di frontend. Cache bearer terenkripsi di database bersama dan ledger revisi bersama membatasi login ke paling banyak satu permintaan per jam, juga saat Vercel menjalankan beberapa instance. Pembacaan VAR bawaan memakai cache lima menit. Hindari menekan tombol muat berulang kali; tunggu hasil atau pesan cache. Vercel menggunakan pembaruan sesi 5 detik, lokal memakai SSE. Jangan mengandalkan penyimpanan file lokal pada Vercel.
 
