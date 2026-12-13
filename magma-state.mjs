@@ -27,6 +27,10 @@ function parseState(data) {
   return data;
 }
 
+export function validateMagmaState(data) {
+  return parseState(data);
+}
+
 export function createMagmaStateStore(dir, teamKey) {
   if (!isAbsolute(dir) || !/^[a-f0-9]{64}$/.test(teamKey)) {
     throw new Error('Lokasi penyimpanan MAGMA tidak valid.');

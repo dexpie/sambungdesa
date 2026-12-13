@@ -612,7 +612,7 @@ export function configureMagma(env = process.env) {
   return createMagmaReader({ appId, secret, code, store });
 }
 
-export function configureMagmaV2(env = process.env) {
+export function configureMagmaV2(env = process.env, sharedStore = null) {
   if (env.MAGMA_ENABLED !== 'true') {
     return {
       enabled: false,
@@ -637,6 +637,14 @@ export function configureMagmaV2(env = process.env) {
     };
   }
   const teamKey = createHash('sha256').update(appId).digest('hex');
-  const store = serializeStore(createMagmaStateStore(join(homedir(), '.sambungdesa-magma'), teamKey), teamKey);
-  return createMagmaV2Client({ appId, secret, defaultCode: code, store });
+  const store = sharedStore ?? serializeStore(createMagmaStateStore(join(homedir(), '.sambungdesa-magma'), teamKey), teamKey);
+  const client = createMagmaV2Client({ appId, secret, defaultCode: code, store });
+  if (!sharedStore || !volcanoCode(code)) return client;
+  const defaultVar = createMagmaReader({ appId, secret, code, store });
+  return {
+    ...client,
+    getVolcanoVar(targetCode) {
+      return targetCode === code ? defaultVar() : client.getVolcanoVar(targetCode);
+    },
+  };
 }

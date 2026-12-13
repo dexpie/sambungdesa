@@ -1,6 +1,35 @@
 import {createApp} from '../server.mjs';
 import {createPublicMagmaService} from '../magma-public.mjs';
+import {configureMagmaV2, disabledMagma} from '../magma.mjs';
+import {createSupabaseMagmaStateStore} from '../magma-supabase-state.mjs';
 const publicMagma=createPublicMagmaService();
+
+function disabledMagmaV2(reason) {
+  return {
+    enabled: false,
+    defaultCode: null,
+    getVolcanoVar: async () => disabledMagma(reason),
+    getVolcanoList: async () => ({...disabledMagma(reason), volcanoes: []}),
+    getCrossHazards: async () => ({...disabledMagma(reason), volcanoLevels: [], groundMovement: null, earthquake: null}),
+    getVolcanoVisual: async () => ({...disabledMagma(reason), cameras: []}),
+    getVisualImage: async () => ({ok: false, status: 503}),
+  };
+}
+
+function configureHostedMagmaV2() {
+  if (process.env.MAGMA_ENABLED !== 'true') return configureMagmaV2(process.env);
+  try {
+    const store = createSupabaseMagmaStateStore({
+      base: process.env.SUPABASE_URL,
+      key: process.env.SUPABASE_SERVICE_ROLE_KEY,
+    });
+    return configureMagmaV2(process.env, store);
+  } catch {
+    return disabledMagmaV2('shared_storage_unavailable');
+  }
+}
+
+const magmaV2=configureHostedMagmaV2();
 
 export default async function handler(req,res){
   res.setHeader('Cache-Control','no-store');
@@ -30,7 +59,7 @@ export default async function handler(req,res){
         endpoint.searchParams.set('revision','eq.'+row.revision);
         return (await rows({session_data:session,epoch,revision:row.revision+1})).length===1;
       }};
-    const app=createApp({hosted,initialSavedState:row.session_data,publicMagma});
+    const app=createApp({hosted,initialSavedState:row.session_data,publicMagma,magmaV2});
     await app.listeners('request')[0](req,res);
   }catch{if(!res.headersSent)fail();else res.end();}
 }
