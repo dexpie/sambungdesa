@@ -1240,7 +1240,6 @@ async function loadCapabilities() {
             }
             if (magmaView.status === 'fresh' || magmaView.status === 'stale') {
               void loadMagma();
-              void loadVisualCameras($('v2-volcano-select').value);
             }
           };
           renderSim3DOptions();
@@ -1257,9 +1256,17 @@ async function loadVisualCameras(code = null) {
   const btn = $('v2-visual-load');
   btn.disabled = true;
   $('v2-visual-section').hidden = false;
+  $('v2-visual-grid').replaceChildren();
+  const switchCamera = $('v2-visual-all');
+  switchCamera.hidden = $('v2-volcano-picker').hidden && targetCode === 'ALL';
+  switchCamera.disabled = true;
+  setText(switchCamera, targetCode === 'ALL' ? 'Kamera gunung pilihan' : 'Lihat CCTV Indonesia');
+  switchCamera.onclick = () => void loadVisualCameras(targetCode === 'ALL' ? null : 'ALL');
+  $('v2-visual-section').scrollIntoView({block:'center'});
+  const area = targetCode === 'ALL' ? 'Indonesia' : v2VolcanoesByCode.get(targetCode)?.name || targetCode;
   const statusEl = $('v2-visual-status');
   statusEl.hidden = false;
-  setText(statusEl, `Memuat kamera visual ${targetCode === 'ALL' ? 'Indonesia' : targetCode}`);
+  setText(statusEl, `Memuat gambar kamera ${area}…`);
 
   try {
     const res = await fetch('/api/magma/visual?' + new URLSearchParams({ code: targetCode }), {
@@ -1267,17 +1274,19 @@ async function loadVisualCameras(code = null) {
       signal: AbortSignal.timeout(12_000),
     });
     const body = await res.json();
-    const cams = Array.isArray(body.cameras) ? body.cameras : [];
+    if (!res.ok || !Array.isArray(body.cameras)) throw new Error();
+    const cams = body.cameras;
     if (!cams.length) {
       $('v2-visual-grid').replaceChildren();
-      setText(statusEl, `Belum ada kamera visual aktif terdaftar untuk ${targetCode}`);
+      setText(statusEl, `MAGMA belum menyediakan gambar untuk ${area}.`);
       return;
     }
-    statusEl.hidden = true;
+    setText(statusEl, `${area} · ${cams.length} gambar dari MAGMA${body.status === 'stale' ? ' (tersimpan)' : ''}. Waktu pengambilan tertera di tiap gambar.`);
     $('v2-visual-grid').replaceChildren(
       ...cams.map(cam => {
         const card = el('figure', undefined, 'visual-card');
         const img = el('img');
+        img.loading = 'lazy';
         img.src = '/api/magma/visual-image?' + new URLSearchParams({ url: cam.imageUrl });
         img.alt = `${cam.name} stasiun ${cam.station} (${cam.sensor})`;
         img.addEventListener('error', () => {
@@ -1293,8 +1302,9 @@ async function loadVisualCameras(code = null) {
       }),
     );
   } catch {
-    setText(statusEl, 'Gagal memuat kamera visual');
+    setText(statusEl, 'Gambar gagal dimuat. Coba lagi nanti.');
   } finally {
+    $('v2-visual-all').disabled = false;
     btn.disabled = false;
   }
 }
@@ -1302,10 +1312,13 @@ async function loadVisualCameras(code = null) {
 async function loadCrossHazards() {
   if (!magmaV2Enabled) return;
   const btn = $('v2-hazards-load');
+  $('v2-hazards-section').hidden = false;
+  setText($('v2-hazards-body'), 'Memuat ringkasan Indonesia…');
+  $('v2-hazards-section').scrollIntoView({block:'center'});
   btn.disabled = true;
   try {
     const res = await fetch('/api/magma/hazards', { cache: 'no-store', signal: AbortSignal.timeout(15_000) });
-    if (!res.ok) return;
+    if (!res.ok) throw new Error();
     const h = await res.json();
     const parts = [];
     if (Array.isArray(h.volcanoLevels) && h.volcanoLevels.length) {
@@ -1342,7 +1355,9 @@ async function loadCrossHazards() {
       parts.push(p);
     }
     $('v2-hazards-body').replaceChildren(...parts);
-    $('v2-hazards-section').hidden = !parts.length;
+    if (!parts.length) setText($('v2-hazards-body'), 'Belum ada ringkasan dari MAGMA.');
+  } catch {
+    setText($('v2-hazards-body'), 'Ringkasan gagal dimuat. Coba lagi nanti.');
   } finally {
     btn.disabled = false;
   }
@@ -1508,7 +1523,7 @@ async function loadMagma() {
     const res = await fetch(endpoint, { cache: 'no-store', signal: AbortSignal.timeout(20_000) });
     const result = readMagmaPayload(await res.json(), res.status);
     renderMagma(result.status, result.payload);
-    if (result.status === 'fresh' && magmaV2Enabled) void loadVisualCameras(selectedCode || 'ALL');
+
   } catch {
     renderMagma('unavailable');
   } finally {
@@ -1770,8 +1785,7 @@ $('magma-report-choice').onchange = $('magma-dusun-choice').onchange = () => {
   updateMagmaActions();
 };
 $('magma-load').onclick = loadMagma;
-$('v2-visual-load').onclick = () => void loadVisualCameras();
-$('v2-visual-all').onclick = () => void loadVisualCameras('ALL');
+$('v2-visual-load').onclick = () => void loadVisualCameras('ALL');
 $('v2-hazards-load').onclick = loadCrossHazards;
 
 document.addEventListener('visibilitychange', () => {
