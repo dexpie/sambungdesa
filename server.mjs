@@ -201,7 +201,10 @@ export function createApp({
 
     if (path === '/api/magma/feed') {
       if (method !== 'GET') return json(res, 405, { error: 'Endpoint feed MAGMA hanya baca.' }, { Allow: 'GET' });
-      if (url.includes('?')) return json(res, 400, { error: 'Parameter tidak diterima.' });
+      const feedParams = new URL(url, 'http://127.0.0.1').searchParams;
+      if ([...feedParams].some(([name, value]) => name !== 'sdpath' || value !== 'magma/feed')) {
+        return json(res, 400, { error: 'Parameter tidak diterima.' });
+      }
       try {
         const result = await publicMagma.getFeed();
         return json(res, result.status === 'fresh' || result.status === 'stale' ? 200 : 503, result);
