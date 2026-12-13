@@ -4,7 +4,7 @@
 
 ## Pemakaian lokal
 
-1. Tanpa konfigurasi, `npm.cmd start` hanya menyalakan simulasi. `GET /api/magma/volcano` memberi `disabled`, tanpa akses ke penyedia.
+1. Tanpa konfigurasi, `npm.cmd start` mengaktifkan simulasi dan akses ke layanan publik MAGMA. API V2 dengan kredensial tetap nonaktif. `GET /api/magma/volcano` memberi `disabled`, tanpa akses ke penyedia.
 2. Aktifkan hanya setelah tim berhak memakai API, menetapkan kode gunung dari dokumentasi, dan mengecek kuota resminya. Simpan App ID dan Secret Key tim di environment proses backend atau berkas `.env` privat di komputer itu. Salin `.env.example` sebagai pola; isi sendiri dan jangan kirim nilai melalui chat, commit, log, atau browser.
 3. Di berkas lokal, isi `MAGMA_APP_ID`, `MAGMA_SECRET_KEY`, dan `MAGMA_VOLCANO_CODE`, lalu ubah `MAGMA_ENABLED=true`. Gunakan satu proses backend dan satu ledger untuk kredensial tim. Untuk Windows yang diuji, jalankan:
 

@@ -1,61 +1,84 @@
 # Sambung Desa
 
-Tim Sarmintong · MAGMA API Hackathon 2026
+**Tim Sarmintong** · MAGMA API Hackathon 2026
 
-Sambung Desa membantu posko menemukan koordinator dusun yang belum mengonfirmasi buletin terbaru. Laporan MAGMA Indonesia, PVMBG menjadi rujukan petugas. Setiap konfirmasi hanya berlaku untuk versi yang diterima.
+**Dusun mana yang belum mengonfirmasi buletin terbaru?**
 
-[Repositori kode sumber](https://github.com/dexpie/sambungdesa) · [Daftar komponen dan lisensi](docs/MAGMA.md#inventaris-dan-bukti-uji)
+Sambung Desa adalah aplikasi web untuk memantau penerimaan buletin gunung api di setiap dusun. Petugas posko dapat memeriksa laporan MAGMA Indonesia, membagikan buletin kepada koordinator dusun, dan melihat siapa yang perlu dihubungi kembali.
 
-## Coba alur utama
+[Repositori kode sumber](https://github.com/dexpie/sambungdesa) · [Cara mencoba](#cara-mencoba) · [Instalasi lokal](#instalasi-lokal) · [Komponen dan lisensi](docs/MAGMA.md#inventaris-dan-bukti-uji)
 
-Setelah aplikasi berjalan, buka **Beranda → Coba demo** atau [demo lokal](http://127.0.0.1:4173/?view=demo). Pada situs daring tambahkan `?view=demo` ke URL utama. Latihan ini menggunakan data fiktif dan tidak mengubah catatan bersama.
+## Masalah yang ingin diselesaikan
 
-1. Ketiga dusun sudah mengonfirmasi A. Terbitkan B dan lihat hitungannya kembali ke nol.
-2. Setelah dua konfirmasi masuk, pilih koordinator yang perlu dihubungi. Dusun Selatan masih di A.
-3. Beralih peran menjadi koordinator Selatan dan konfirmasikan B. Hitungan berubah menjadi tiga dari tiga.
+Pagi hari, koordinator Dusun Selatan membalas “Sudah diterima.” Beberapa saat kemudian, posko menerbitkan pembaruan. Di grup percakapan, petugas harus menelusuri pesan satu per satu untuk memastikan apakah balasan tadi merujuk pada buletin lama atau yang terbaru.
 
-Konfirmasi hanya menunjukkan penerimaan oleh koordinator. Informasi masih perlu diteruskan kepada warga. Aplikasi ini bukan kanal peringatan resmi PVMBG.
+Sambung Desa mencatat **dusun dan versi buletin** pada setiap konfirmasi. Ketika buletin B terbit, riwayat A tetap tersimpan. Petugas bisa langsung melihat dusun yang masih perlu dihubungi untuk B.
 
-## Pilih jalur masuk
+## Cara mencoba
 
-| Pengguna | Cara masuk | Kegiatan |
+Buka **Beranda → Coba demo**. Jika aplikasi belum berjalan, ikuti [instalasi lokal](#instalasi-lokal) lalu buka [demo di komputer ini](http://127.0.0.1:4173/?view=demo). Latihan pribadi ini tidak memerlukan akun atau kredensial MAGMA dan tidak mengubah catatan bersama.
+
+1. **Terbitkan buletin B.** Tiga dusun sudah mengonfirmasi A. Saat B terbit, hitungan untuk B dimulai dari nol.
+2. **Pilih Lihat konfirmasi masuk.** Koordinator Utara dan Tengah sudah menerima B. Pilih **Dusun Selatan** karena balasannya masih untuk A.
+3. **Pilih Saya sudah menerima B** sebagai koordinator Selatan. Sekarang ketiga koordinator sudah mengonfirmasi B.
+
+> Gunung Ranum, dua versi buletin, dan angka dalam latihan ini bersifat fiktif. Konfirmasi menunjukkan bahwa koordinator telah menerima pesan. Posko masih perlu memastikan informasi diteruskan kepada warga.
+
+## Fitur utama dan cara kerja
+
+| Pengguna | Cara masuk | Yang bisa dilakukan |
 | --- | --- | --- |
-| Warga | Cari kabar dusun, tanpa login | Pilih wilayah dan salin ringkasan untuk keluarga |
-| Petugas | Posko, masukkan kode pada versi daring | Pantau konfirmasi, bagikan QR dan periksa riwayat |
-| Koordinator | Buka tautan atau pindai QR dari posko | Baca dan konfirmasi satu versi untuk satu dusun |
-| Penilai | Coba demo, tanpa login | Jalankan latihan terpisah tanpa mengubah sesi bersama |
+| Petugas posko | Buka **Posko**. Versi daring meminta kode petugas. | Periksa status tiap dusun, bagikan tautan atau kode QR, catat tindak lanjut, dan tinjau riwayat konfirmasi. |
+| Koordinator dusun | Buka tautan atau pindai kode QR dari petugas. | Periksa nama dusun dan versi buletin, lalu konfirmasikan penerimaan dari ponsel tanpa membuat akun. |
+| Warga dan keluarga | Pilih **Cari kabar dusun** tanpa perlu login. | Cari dusun, lihat ringkasan warga terdampak dan mengungsi, lalu pilih **Salin kabar untuk keluarga**. |
 
-Kode petugas berlaku di tab saat ini. Pemegang tautan QR dapat mengonfirmasi tanpa akun pribadi. Mode lokal membuka semua peran untuk latihan. Mode daring memerlukan konfigurasi terpisah pada [panduan Vercel](docs/VERCEL.md). Gunakan data fiktif.
+Petugas juga dapat melihat lokasi dusun di peta dan memeriksa informasi Kawasan Rawan Bencana (KRB). Model gunung api 3D tersedia untuk latihan kesiapsiagaan. Estimasi dalam model hanya untuk pembelajaran dan tidak boleh digunakan sebagai prakiraan kejadian.
 
-## Fitur utama
+## Pemanfaatan API MAGMA
 
-1. **Operasi Posko & Peta Interaktif:**
-   - Pelacakan terpisah antara Buletin A dan Buletin B (atau rujukan MAGMA) dengan tiga status jelas: **Sudah konfirmasi**, **Masih di A**, dan **Belum konfirmasi**, tersinkronisasi waktu nyata via **Server-Sent Events (`/api/simulation/events`)**.
-   - Peta **Leaflet** (`BSD-2-Clause`) dengan tile **OpenStreetMap**, cadangan kontur **Natural Earth** offline, overlay **WMS GeoServer resmi PVMBG (`/api/magma/wms`)**, dan pemeriksaan titik lokasi KRB langsung dari peta.
-   - Pengelolaan dusun dinamis dan preset wilayah (Merapi, Semeru) dengan prioritas KRB otomatis serta panel geser rincian dan draf pesan siap salin.
-2. **MAGMA & CCTV (Integrasi Baca-Saja PVMBG):**
-   - **Feed CAP & Detail XML (`/api/magma/feed`, `/api/magma/cap-detail`):** membaca peringatan VEN & VONA terbaru beserta poligon bahaya dan instruksi resmi PVMBG untuk langsung dirujuk ke posko.
-   - **Laporan VAR, Daftar Gunung Api, Multibencana, & Kamera CCTV (`/api/magma/var`, `/api/magma/volcanoes`, `/api/magma/hazards`, `/api/magma/visual`):** backend lokal mengakses layanan V2 melalui HTTPS. Ketersediaan kamera mengikuti sumber.
-3. **Koordinator Dusun:**
-   - Lembar penerimaan per dusun dan per versi yang memperingatkan otomatis bila koordinator memilih versi lama.
-4. **Simulasi Gunung 3D & Estimasi Waktu Aliran (`Model 3D`):**
-   - Model topografi stratovolcano 3D interaktif berbasis **Three.js** (`MIT`, di-vendor lokal di `public/vendor/three/`) dengan kontur elevasi, pemodelan lembah menuju lokasi dusun, mode belah ruang magma (*cutaway*), serta simulasi waktu tempuh aliran **Leleran Lava (jam)**, **Lahar Hujan**, dan **Awan Panas Guguran (APG)** untuk skenario edukasi kesiapsiagaan (bukan prakiraan resmi PVMBG).
-5. **Pantau Publik Luar Wilayah (`Pantau Publik`, `GET /api/public/impact` & `?view=publik`):**
-   - Tampilan baca-saja untuk keluarga, relawan, dan masyarakat di luar area terdampak guna melihat agregat jumlah **warga terdampak, mengungsi, perlu penjangkauan, serta rincian per dusun** secara waktu nyata via SSE, lengkap dengan pencarian, salin ringkasan keluarga, serta pratinjau lintas wilayah (`Gunung Ranum`, `Merapi`, `Semeru`). Posko memperbarui angka warga via `POST /api/simulation/dusun/impact`.
+Di **Lainnya → Laporan resmi MAGMA**, petugas dapat membaca laporan dari [MAGMA Indonesia](https://magma.esdm.go.id/) yang dikelola PVMBG. Petugas memeriksa sumber dan waktu laporan, membuka dokumen asli, lalu memilih **Jadikan rujukan posko** jika laporan sesuai dengan wilayahnya.
 
-## Teknologi, instalasi, dan uji
+- **Layanan publik** menyediakan daftar dan rincian peringatan CAP, termasuk informasi erupsi dan pemberitahuan untuk penerbangan. Aplikasi juga menggunakan layanan lokasi dan lapisan peta untuk pemeriksaan KRB.
+- **API V2 dengan kredensial tim** menyediakan akses tambahan ke daftar gunung api, laporan aktivitas, informasi multibencana, dan citra kamera sesuai ketersediaan sumber.
+- **Server** menangani permintaan ke MAGMA, menyimpan hasil sementara, dan memakai kembali token login. Kredensial disimpan dalam variabel lingkungan server.
 
-- **Runtime & Frontend:** Node.js 22+ (ESM `.mjs`, `leaflet@1.9.4` & `three@0.187.0` tanpa dependensi npm turunan), HTML5, CSS3, ES module vanilla, OpenStreetMap (`ODbL`), serta kontur kepulauan Natural Earth (`CC0`).
+Aplikasi hanya membaca data MAGMA. Konfirmasi dusun dicatat oleh Sambung Desa dan tidak dikirim ke MAGMA. Untuk peringatan dan arahan resmi, ikuti informasi PVMBG. Lihat [rincian integrasi dan batas akses](docs/MAGMA.md).
 
-```powershell
+## Teknologi yang digunakan
+
+| Bagian | Teknologi |
+| --- | --- |
+| Antarmuka | HTML, CSS, JavaScript ES Modules, Plus Jakarta Sans, Lucide |
+| Server lokal | Node.js, HTTP, Server-Sent Events untuk pembaruan status |
+| Peta dan simulasi | Leaflet, OpenStreetMap, Natural Earth, Three.js |
+| Kode QR | qrcode-generator |
+| Opsi penerapan daring | Vercel dan Supabase melalui PostgREST |
+
+Versi, sumber, dan lisensi tersedia di [inventaris komponen](docs/MAGMA.md#inventaris-dan-bukti-uji).
+
+## Instalasi lokal
+
+Siapkan Git, Node.js, dan npm. Proyek ini diuji dengan Node.js 24.11.1. Jalankan perintah berikut di PowerShell.
+
+~~~powershell
 git clone https://github.com/dexpie/sambungdesa.git
 cd sambungdesa
 npm.cmd ci
+npm.cmd start
+~~~
+
+Buka [http://127.0.0.1:4173](http://127.0.0.1:4173) dan pilih **Coba demo**. Biarkan terminal terbuka selama menggunakan aplikasi. Tekan Ctrl+C untuk menghentikan server.
+
+Jika menggunakan ZIP, ekstrak arsip dan buka terminal di folder yang berisi `package.json`. Mulai dari `npm.cmd ci`. Di macOS atau Linux, gunakan `npm` sebagai pengganti `npm.cmd`.
+
+Untuk menjalankan pengujian dan membuat paket aplikasi di folder `dist`, gunakan perintah berikut.
+
+~~~powershell
 npm.cmd test
 npm.cmd run build
-npm.cmd start
-```
+~~~
 
-Buka `http://127.0.0.1:4173`. Untuk mengaktifkan endpoint terautentikasi `/api/v2/*`, salin `.env.example` menjadi `.env`, isi kredensial resmi tim, set `MAGMA_ENABLED=true`, lalu jalankan `node --env-file=.env server.mjs`. Detail aturan API, inventaris komponen/lisensi, bukti audit dependensi, serta pengungkapan penggunaan AI tercantum di [docs/MAGMA.md](docs/MAGMA.md).
+### Konfigurasi opsional
 
-Panduan QR koordinator dan hosting Vercel tersedia di [docs/VERCEL.md](docs/VERCEL.md).
+- **API V2.** Ikuti [panduan konfigurasi server](docs/MAGMA.md#pemakaian-lokal). Gunakan `.env.example` sebagai pola dan simpan nilai asli di `.env` lokal. Jangan sertakan berkas tersebut dalam repositori atau ZIP. Setelah konfigurasi selesai, hentikan server biasa dan jalankan `node --env-file=.env server.mjs`.
+- **Akses daring.** Mode lokal membuka semua peran untuk latihan. Ikuti [panduan Vercel dan Supabase](docs/VERCEL.md) untuk menyiapkan akses petugas dan penyimpanan bersama.
