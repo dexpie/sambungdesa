@@ -39,7 +39,12 @@ Untuk hasil build, pakai `node --env-file=.env dist/server.mjs` dari akar proyek
 | OpenStreetMap (tile opsional) | `https://tile.openstreetmap.org/{z}/{x}/{y}.png` | Open Database License (ODbL) |
 | Kontur Kepulauan Indonesia (`public/indonesia-map.mjs`) | Natural Earth 110m (`IDN.geo.json`) | Public Domain (CC0 / Natural Earth) |
 | Panduan desain & skill browser | panduan lokal dan [`heydamir/unslop`](https://github.com/heydamir/unslop) oleh Damir Sokolovsky | Apache 2.0, MIT, dan CC-BY-4.0 (tidak masuk runtime aplikasi) |
-| MAGMA OPEN API V2 | Dokumen resmi di atas (endpoint publik `/cap/feed`, `/cap/ven|vona`, `/geohazard/my-location`, `/geohazard/map-layer/wms|layers`; endpoint `/api/v2/*` termasuk `volcano/list`, `volcano/var`, `volcano/visual`, `geohazard-dashboard/gunung-api`, `ground-movement/latest`, `earthquake-tsunami/latest`) | Akses dan batas mengikuti ketentuan penyedia |
+| QR Code Generator | [qrcode-generator 2.0.4](https://www.npmjs.com/package/qrcode-generator/v/2.0.4), `public/qrcode.mjs` | [MIT](../public/qrcode-LICENSE.txt) |
+| Plus Jakarta Sans Variable | [Fontsource 5.3.1](https://fontsource.org/fonts/plus-jakarta-sans) | [SIL OFL 1.1](../public/jakarta-LICENSE.txt) |
+| Lucide Static | [0.468.0](https://lucide.dev), SVG tertanam | [ISC dan MIT](../public/lucide-LICENSE.txt) |
+| Penyimpanan daring opsional | [Supabase REST](https://supabase.com/docs/guides/api), jalur `/rest/v1`, tanpa SDK | Ketentuan layanan Supabase |
+| Hosting opsional | [Vercel](https://vercel.com), layanan terkelola tanpa versi tetap | Ketentuan layanan Vercel |
+| MAGMA OPEN API V2 | Dokumen resmi di atas (endpoint publik `/cap/feed`, `/cap/ven`, `/cap/vona`, `/geohazard/my-location`, `/geohazard/map-layer/wms`, `/geohazard/map-layer/layers`; endpoint `/api/v2/*` termasuk `volcano/list`, `volcano/var`, `volcano/visual`, `geohazard-dashboard/gunung-api`, `ground-movement/latest`, `earthquake-tsunami/latest`) | Akses dan batas mengikuti ketentuan penyedia |
 
 Versi dependensi terkunci di package-lock.json. [Hasil audit daring](npm-audit-online.json) diperoleh dengan `npm.cmd audit --omit=dev --json`. `npm.cmd test` memakai respons MAGMA rekaan, transport mock, dan HTTP loopback tanpa panggilan nyata ke MAGMA.
 
@@ -48,10 +53,8 @@ Versi dependensi terkunci di package-lock.json. [Hasil audit daring](npm-audit-o
 ## Tampilan dan aksesibilitas
 Halaman awal Warga memisahkan pencarian dusun dari total wilayah. Pada HP gunakan navigasi bawah. Ikon matahari atau bulan mengganti tema pada perangkat ini. Koordinator dapat masuk melalui tautan QR yang dibuat posko. Di versi daring buka Posko untuk masuk sebagai petugas. Coba latihan tidak mengubah catatan bersama.
 
-- Plus Jakarta Sans Variable 5.3.1 (paket Fontsource, https://fontsource.org/fonts/plus-jakarta-sans), SIL Open Font License 1.1 di public/jakarta-LICENSE.txt.
-- Lucide Static 0.468.0 (https://lucide.dev), ikon SVG tertanam, ISC dan MIT di public/lucide-LICENSE.txt.
 - Codex membantu desain, ilustrasi desa SVG, pengembangan tema, penyesuaian navigasi dan pengujian browser lokal. Angka dan ilustrasi latihan bukan data kejadian nyata.
 
 
 ## Produksi demo
-Codex membantu penulisan naskah, animasi, penyuntingan, dan verifikasi. Video memakai cuplikan antarmuka lokal, tampilan ponsel yang disimulasikan di browser, narasi sintetis bahasa Indonesia (Microsoft Edge, Gadis), musik instrumental generatif, dan FFmpeg. Cuplikan feed MAGMA Indonesia, PVMBG bertanggal 13 Desember 2026 adalah rekaman historis. Gunung Ranum serta seluruh angka penerimaan dalam demo adalah latihan fiktif.
+Codex membantu penulisan naskah, animasi, penyuntingan, dan verifikasi. Video memakai cuplikan antarmuka lokal, tampilan ponsel yang disimulasikan di browser, narasi sintetis bahasa Indonesia (Microsoft Edge, Ardi untuk video presentasi dan Gadis untuk versi cerita), musik instrumental generatif, dan FFmpeg. Cuplikan feed MAGMA Indonesia, PVMBG bertanggal 13 Desember 2026 adalah rekaman historis. Gunung Ranum serta seluruh angka penerimaan dalam demo adalah latihan fiktif.

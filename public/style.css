@@ -1600,13 +1600,11 @@ html:not([data-theme=light]) #theme-switch .lucide-moon,html:not([data-theme=lig
 #staff{font-size:14px}
 .citizen .sidebar:has(#resident-menu[aria-expanded=false])+.stage #staff{display:inline-flex}
 #publik{width:min(92%,1060px);max-width:none;padding:26px 0 38px;gap:0}
-#publik .citizen-head{display:flex;isolation:isolate;position:relative;overflow:hidden;min-height:216px;padding:32px 36px;align-items:center;justify-content:start;background:var(--hero);border-radius:20px;flex-direction:row}
-.citizen-head:before{content:"";position:absolute;inset:0 0 0 auto;width:59%;background:url('/desa.svg') center 47%/cover no-repeat;z-index:-1;mask-image:linear-gradient(90deg,transparent,#000 32%)}
-#publik .village-copy{max-width:50%}
+#publik .citizen-head{display:block;padding:16px 0}
 #publik .citizen-head .accent-label{display:flex;align-items:center;gap:7px;max-width:none;font-size:14px;font-weight:690}
 .citizen-head svg{width:17px;height:17px}
 #publik-title,.stage-header h1,#posko .dock-head h1{font:740 clamp(30px,3.4vw,46px)/1.16 Jakarta,sans-serif;letter-spacing:-.052em;color:var(--heading);margin:9px 0}
-#publik-disclaimer{max-width:395px;line-height:1.6;font-size:1em}
+#publik-disclaimer{max-width:65ch;line-height:1.6;font-size:1em}
 #publik .publik-toolbar{padding:23px 0 6px;gap:16px;display:flex}
 #publik .publik-toolbar label{font-size:15px;color:var(--ink);font-weight:650;gap:8px}
 .control-icon{display:block;position:relative;min-width:0}
@@ -1686,7 +1684,7 @@ html:not([data-theme=light]) #theme-switch .lucide-moon,html:not([data-theme=lig
  .sidebar-group{grid-area:2/1/3/4}
  .sidebar-select{max-width:none}
  .citizen .sidebar-footer{display:none}
- #publik .citizen-head{padding:24px;min-height:190px}
+
  #publik .publik-list li{grid-template-columns:1fr;gap:16px}
  .family-counts>div:first-child{border:0;padding-left:0}
  .family-counts>div{padding-left:14px}
@@ -1699,9 +1697,7 @@ html:not([data-theme=light]) #theme-switch .lucide-moon,html:not([data-theme=lig
  .brand,.citizen .brand{font-size:16px}
  .citizen #try-demo{padding:0 10px;font-size:12px}
  #publik{padding-top:15px}
- #publik .citizen-head{padding:18px 16px 16px;min-height:0;border-radius:16px;align-items:start}
- .citizen-head:before{width:54%;height:100%;background-size:auto 100%;background-position:58% 50%;mask-image:linear-gradient(90deg,transparent,#000 50%)}
- #publik .village-copy{max-width:65%}
+ #publik .citizen-head{padding:8px 0}
  #publik-title{font-size:clamp(23px,5.9vw,32px);margin:6px 0}
  #publik-disclaimer{font-size:14px;line-height:1.5;max-width:92%}
  #publik .citizen-head .accent-label{font-size:13px}
@@ -1718,8 +1714,6 @@ html:not([data-theme=light]) #theme-switch .lucide-moon,html:not([data-theme=lig
  #publik .publik-row-title{gap:3px}
  #publik .publik-row-title .muted{font-size:13px}
  #publik .status-text{font-size:13px}
- #publik.larger .village-copy{max-width:100%}
- #publik.larger .citizen-head:before{opacity:.12}
  #publik.larger :is(#publik-disclaimer,.family-counts dt,#publik-attribution,.status-text,.citizen-meta,.publik-row-title strong){font-size:18px}
  #dusun .dispatch-card{padding:18px}
  #posko .dock-head h1{font-size:25px}
@@ -1738,7 +1732,6 @@ html:not([data-theme=light]) #theme-switch .lucide-moon,html:not([data-theme=lig
 body:not([data-page=posko]) .sidebar-group{display:none}
 body:not([data-page=posko]) .sidebar-footer{grid-column:1/-1;padding:6px 0}
 body[data-page=dusun] .sidebar-footer,body[data-page=sim3d] .sidebar-footer{justify-content:space-between}
-#publik .citizen-head:before{mask-image:linear-gradient(90deg,transparent,#000 37%)}
 #publik .publik-list{gap:0}
 #publik #publik-subtitle{margin-bottom:0}
 #publik .publik-list li:first-child{padding-top:14px}
@@ -1770,7 +1763,6 @@ body[data-page=dusun] .sidebar-footer,body[data-page=sim3d] .sidebar-footer{just
  .sidebar:has(.sse-indicator) .sse-indicator{max-width:110px;white-space:normal}
 }
 @media(max-width:620px){
- #publik .citizen-head:before{width:49%;mask-image:linear-gradient(90deg,transparent,#000 46%);background-position:58% 45%}
  #publik-disclaimer{max-width:87%;font-size:13px}
  #publik .citizen-head{min-height:153px}
  #publik .citizen-head .village-copy{max-width:63%}
@@ -1793,9 +1785,28 @@ body[data-page=dusun] .sidebar-footer,body[data-page=sim3d] .sidebar-footer{just
 @media(max-width:365px){#roles .nav-item{font-size:10px}}
 body[data-page=home] :is(.sidebar-group,.sidebar-footer,.sse-indicator){display:none}
 #home{width:min(92%,1090px);margin:26px auto 60px;line-height:1.6}
-.home-story{border-radius:22px;position:relative;background:var(--hero);overflow:hidden;isolation:isolate}
-.home-story:after{content:'';position:absolute;right:0;bottom:0;width:52%;height:100%;background:url('/desa.svg') 55% center/cover;mask-image:linear-gradient(90deg,transparent,#000 40%);z-index:-1}
-.home-copy{width:60%;padding:38px}
+.home-story{display:grid;grid-template-columns:1.08fr 1fr;align-items:center;gap:16px}
+.relay{width:100%;display:block;background:radial-gradient(ellipse at 42% 44%,#ff842514,transparent 65%)}
+@media(prefers-reduced-motion:no-preference){
+ .signals use{stroke-dasharray:18 340;animation:send-note 5s ease-in-out infinite}
+ .signals use:nth-child(2){animation-delay:.35s}
+ .signals use:nth-child(3){animation-delay:.7s}
+ .radio-wave,.check{transform-box:fill-box;transform-origin:center}
+ .radio-wave{animation:relay-wave 2.5s ease-out infinite}
+ .check{animation:receipt-pop 5s ease-out infinite 1.65s}
+ .relay g:nth-last-child(2)>.check{animation-delay:2s}
+}
+@keyframes send-note{0%{stroke-dashoffset:20}50%,100%{stroke-dashoffset:-310}}
+@keyframes relay-wave{from{transform:scale(.5)}to{transform:scale(2);opacity:0}}
+@keyframes receipt-pop{0%,12%,100%{transform:scale(1)}5%{transform:scale(1.26)}}
+@media(max-width:880px){
+ .home-story{grid-template-columns:1fr;text-align:center;gap:0}
+ .home-copy>p{margin-inline:auto;text-wrap:pretty}
+ .home-copy .accent-label,.home-actions{justify-content:center}
+ .relay{max-width:350px;margin:auto}
+}
+.home-copy{min-width:0;padding:28px 0}
+
 .home-copy .accent-label{font-size:15px;font-weight:650}
 #home-title{font-size:clamp(32px,3.5vw,49px);letter-spacing:-.05em;line-height:1.14;margin:10px 0 16px;text-wrap:balance;color:var(--heading)}
 .home-copy>p:not(.accent-label),.home-example{color:var(--secondary);font-size:16px;max-width:560px}
@@ -1820,14 +1831,12 @@ body[data-page=home] :is(.sidebar-group,.sidebar-footer,.sse-indicator){display:
 #tour-body h2{font-size:23px;line-height:1.25}
 #tour-body p:empty{display:none}
 @media(max-width:950px){
- .home-copy{width:68%;padding:24px}
- .home-story:after{width:42%;background-position:58% center}
+ .home-copy{padding:24px}
 }
 @media(max-width:700px){
  #home{margin:15px auto 28px}
  .home-copy{width:100%;padding:20px 18px}
- .home-story:after{width:44%;height:80px;top:0;mask-image:linear-gradient(90deg,transparent,#000 45%);background-size:cover}
- .home-copy .accent-label{max-width:55%;font-size:14px;min-height:56px}
+ .home-copy .accent-label{font-size:14px}
  #home-title{font-size:clamp(25px,7vw,32px);margin:14px 0 12px}
  .home-copy>p:not(.accent-label),.home-example,.receipt-example p{font-size:14px}
  .home-actions{display:grid;gap:9px;margin-top:16px}

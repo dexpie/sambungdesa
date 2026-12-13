@@ -147,6 +147,66 @@
       <div class="home-actions"><button id="try-demo" class="btn-secondary"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><polygon points="6 3 20 12 6 21 6 3" />
 </svg>Coba demo</button><button id="go-public" class="btn-primary">Cari kabar dusun</button></div>
     </div>
+    <svg class="relay" viewBox="0 0 540 400" role="img" aria-label="Contoh latihan. Posko mengirim buletin ke tiga dusun. Utara dan Tengah sudah mengonfirmasi, Selatan belum.">
+      <defs>
+        <linearGradient id="land" x2=".8" y2="1"><stop stop-color="#86634b"/><stop offset="1" stop-color="#332a2a"/></linearGradient>
+        <linearGradient id="sun" x2="0" y2="1"><stop stop-color="#ffda83"/><stop offset="1" stop-color="#ff6826"/></linearGradient>
+        <g id="pine">
+          <path fill="#2a2021" d="M-2 0v-15h4V0z"/>
+          <path fill="#99885e" d="M0-42-12-8 0-4 12-8Z"/>
+          <path fill="#484435" d="M0-42V-4L12-8Z"/>
+          <path fill="#c1a778" d="M0-43-9-19 0-16Z"/>
+        </g>
+        <g id="cottage">
+          <path fill="#21191b" opacity=".55" d="M-24-9 0 4 37-14 12-25Z"/>
+          <path fill="#ffe1b1" d="M-23-12V-32L0-20V0Z"/>
+          <path fill="#b56a45" d="M0 0V-20L12-40 24-32V-12Z"/>
+          <path fill="#ff812c" d="M-27-31-12-53 15-39 0-17Z"/>
+          <path fill="#873820" d="M0-17 15-39 28-31 24-30 14-34 3-18Z"/>
+          <path fill="#543229" d="M-17-9V-23L-10-19V-5Z"/>
+          <path fill="#ffcf73" d="M6-13V-21L12-24V-16ZM15-18V-26L21-29V-21Z"/>
+        </g>
+        <g id="islet">
+          <path fill="#251e20" d="M-71 0v12L0 47 71 12V0Z"/>
+          <path fill="#644637" d="M-71 0v10L0 45V35Z"/>
+          <path fill="url(#land)" stroke="#aa7550" d="M-71 0 0-35 71 0 0 35Z"/>
+        </g>
+        <g id="hamlet">
+          <use href="#islet"/><use href="#pine" x="-37" y="-4"/>
+          <use href="#cottage" transform="translate(7 -5) scale(.82)"/>
+          <use href="#cottage" transform="translate(-10 16) scale(.76)"/>
+          <use href="#pine" transform="translate(33 6) scale(.78)"/>
+        </g>
+        <g id="confirmed"><circle r="12" fill="#87e2af"/><path d="M-5 0-1 4 6-4" stroke="#103729" stroke-width="3" stroke-linecap="round" fill="none"/></g>
+      </defs>
+      <circle cx="178" cy="88" r="55" fill="url(#sun)"/>
+      <path fill="#653f33" d="M15 166 112 56 142 58 184 115 206 90 278 165Z"/>
+      <path fill="#ad5931" d="M15 166 112 56 142 58 94 92 109 72Z"/>
+      <path fill="#39292a" d="M15 166 125 81 91 143 142 58 184 115 206 90 170 160Z"/>
+      <path fill="#ffb25c" d="M81 91 112 56 142 58 163 87 134 67 119 82 122 69Z"/>
+      <g fill="none" stroke="#ff862f" stroke-width="3" stroke-linecap="round">
+        <g opacity=".52" stroke-dasharray="4 7">
+          <path id="north" d="M156 216 277 155 277 118 351 81"/>
+          <path id="middle" d="M156 216 294 216 413 199"/>
+          <path id="south" d="M156 216 351 314"/>
+        </g>
+        <g class="signals" stroke="#ffb457" stroke-width="5">
+          <use href="#north"/><use href="#middle"/><use href="#south"/>
+        </g>
+      </g>
+      <use href="#islet" transform="translate(127 222) scale(1.47)"/>
+      <use href="#pine" x="61" y="224"/><use href="#pine" x="78" y="214"/>
+      <use href="#cottage" transform="translate(126 243) scale(1.4)"/>
+      <path d="M162 207 173 134 184 207M167 181 182 195M180 181 164 195" stroke="#ffd193" stroke-width="4" fill="none"/>
+      <circle cx="173" cy="134" r="6" fill="#ff812c"/><circle class="radio-wave" cx="173" cy="134" r="13" fill="none" stroke="#ffb354" stroke-width="2"/>
+      <use href="#hamlet" x="351" y="81"/><use href="#hamlet" x="413" y="199"/><use href="#hamlet" x="351" y="314"/>
+      <g font-family="Jakarta,sans-serif" font-size="18" font-weight="700" text-anchor="middle" fill="var(--heading)">
+        <text x="127" y="318">Posko</text>
+        <g transform="translate(438 60)"><use href="#confirmed" class="check"/><text x="45" y="6">Utara</text></g>
+        <g transform="translate(349 142)"><use href="#confirmed" class="check"/><text x="53" y="6">Tengah</text></g>
+        <g transform="translate(427 285)"><circle r="12" fill="#ffad57"/><path d="M0-7V0L5 3" fill="none" stroke="#512909" stroke-width="2.5" stroke-linecap="round"/><text x="53" y="6">Selatan</text></g>
+      </g>
+    </svg>
   </div>
   <div class="example-heading"><h2>Satu pembaruan, tiga dusun</h2><span>Contoh latihan</span></div>
   <p class="home-example">Semua koordinator sudah menerima buletin A. Saat B terbit, konfirmasi A tetap tersimpan dan hitungan B dimulai dari nol.</p>

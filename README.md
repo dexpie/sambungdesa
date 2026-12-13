@@ -4,6 +4,8 @@ Tim Sarmintong · MAGMA API Hackathon 2026
 
 Sambung Desa membantu posko menemukan koordinator dusun yang belum mengonfirmasi buletin terbaru. Laporan MAGMA Indonesia, PVMBG menjadi rujukan petugas. Setiap konfirmasi hanya berlaku untuk versi yang diterima.
 
+[Repositori kode sumber](https://github.com/dexpie/sambungdesa) · [Daftar komponen dan lisensi](docs/MAGMA.md#inventaris-dan-bukti-uji)
+
 ## Coba alur utama
 
 Setelah aplikasi berjalan, buka **Beranda → Coba demo** atau [demo lokal](http://127.0.0.1:4173/?view=demo). Pada situs daring tambahkan `?view=demo` ke URL utama. Latihan ini menggunakan data fiktif dan tidak mengubah catatan bersama.
