@@ -57,4 +57,7 @@ Halaman awal Warga memisahkan pencarian dusun dari total wilayah. Pada HP gunaka
 
 
 ## Produksi demo
-Codex membantu penulisan naskah, animasi, penyuntingan, dan verifikasi. Video memakai cuplikan antarmuka lokal, tampilan ponsel yang disimulasikan di browser, narasi sintetis bahasa Indonesia (Microsoft Edge, Ardi untuk video presentasi dan Gadis untuk versi cerita), musik instrumental generatif, dan FFmpeg. Cuplikan feed MAGMA Indonesia, PVMBG bertanggal 13 Desember 2026 adalah rekaman historis. Gunung Ranum serta seluruh angka penerimaan dalam demo adalah latihan fiktif.
+
+Video Sambung Desa mengikuti percakapan fiktif antara petugas posko dan Pak Budi, koordinator Dusun Selatan. Tampilan diambil dari prototipe lokal dan simulasi layar ponsel. Feed MAGMA Indonesia dari PVMBG direkam pada 13 Desember 2026. Gunung Ranum, tokoh, dan angka penerimaan buletin merupakan contoh latihan. Perbandingan waktu pencarian dusun adalah usulan uji lapangan.
+
+Codex membantu penyusunan naskah, ilustrasi, animasi, musik instrumental, penyuntingan, dan pemeriksaan teknis video. Dialog dan narasi berbahasa Indonesia menggunakan suara sintetis bawaan F4 dan M3 dari [Supertonic 3](https://huggingface.co/Supertone/supertonic-3) dengan [lisensi BigScience Open RAIL-M](https://huggingface.co/Supertone/supertonic-3/blob/main/LICENSE). Paket [supertonic 1.3.1](https://pypi.org/project/supertonic/1.3.1/) berlisensi MIT. Alat produksi video terpisah dari aplikasi dan tidak diperlukan untuk menjalankan web.
