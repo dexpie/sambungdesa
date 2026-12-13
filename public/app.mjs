@@ -1219,8 +1219,7 @@ async function loadCapabilities() {
     const cap = await res.json();
     magmaV2Enabled = Boolean(cap.magmaV2Enabled);
     if (magmaV2Enabled) {
-      $('v2-hazards-load').hidden = false;
-      $('v2-visual-load').hidden = false;
+      $('national-watch').hidden = false;
       const listRes = await fetch('/api/magma/volcanoes', { cache: 'no-store', signal: AbortSignal.timeout(12_000) });
       if (listRes.ok) {
         const listBody = await listRes.json();
@@ -1785,8 +1784,12 @@ $('magma-report-choice').onchange = $('magma-dusun-choice').onchange = () => {
   updateMagmaActions();
 };
 $('magma-load').onclick = loadMagma;
-$('v2-visual-load').onclick = () => void loadVisualCameras('ALL');
-$('v2-hazards-load').onclick = loadCrossHazards;
+for (const [id, load] of [['v2-visual-load', () => loadVisualCameras('ALL')], ['v2-hazards-load', loadCrossHazards]]) {
+  const panel = $(id).parentElement;
+  panel.addEventListener('toggle', () => {
+    if (panel.open && !$(id).disabled) void load();
+  });
+}
 
 document.addEventListener('visibilitychange', () => {
   expireMagmaIfNeeded();
